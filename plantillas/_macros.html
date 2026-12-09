@@ -1,0 +1,28 @@
+{% macro imagen(img, sizes, cargar="lazy") -%}
+<img src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="{{ sizes }}" width="{{ img.ancho }}" height="{{ img.alto }}" alt="{{ img.alt }}" loading="{{ cargar }}" decoding="async">
+{%- endmacro %}
+
+{% macro ficha(obra) -%}
+<dl class="ficha">
+  <dt>Año</dt><dd>{{ obra.anio }}</dd>
+  <dt>Técnica</dt><dd>{{ obra.tecnica }}</dd>
+  <dt>Medidas</dt><dd>{{ obra.medidas }}</dd>
+</dl>
+{%- endmacro %}
+
+{% macro textos_multilingues(textos) -%}
+<div class="multilingue" data-multilingue>
+  {% if textos|length > 1 %}
+  <div class="idiomas" role="tablist" aria-label="Idioma del texto">
+    {% for t in textos %}
+    <button class="pestana-idioma" type="button" role="tab" id="tab-{{ loop.index }}" aria-controls="panel-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}" lang="{{ t.codigo }}">{{ t.nombre }}</button>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% for t in textos %}
+  <section class="idioma" id="panel-{{ loop.index }}" role="tabpanel" aria-labelledby="tab-{{ loop.index }}" lang="{{ t.codigo }}"{% if not loop.first %} hidden{% endif %}>
+    {{ t.html }}
+  </section>
+  {% endfor %}
+</div>
+{%- endmacro %}

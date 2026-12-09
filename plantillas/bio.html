@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import textos_multilingues %}
+{% block contenido %}
+<article class="pagina-bio">
+  <header class="bio-cabecera">
+    <p class="sobrelinea">BIOGRAFÍA</p>
+    <h1>{{ encabezado }}</h1>
+  </header>
+  <div class="bio-composicion">
+    <figure class="bio-fotografia" data-bio-foto data-fotos='{{ fotos|tojson|forceescape }}'>
+      {% if fotos %}
+      <img src="{{ fotos[0].src }}" srcset="{{ fotos[0].srcset }}" sizes="(min-width: 60rem) 43vw, 100vw" width="{{ fotos[0].ancho }}" height="{{ fotos[0].alto }}" alt="{{ fotos[0].alt }}" loading="eager" decoding="async">
+      <figcaption{% if not fotos[0].pie %} hidden{% endif %}>{{ fotos[0].pie }}</figcaption>
+      {% endif %}
+    </figure>
+    <div class="bio-texto texto">
+      {{ textos_multilingues(textos) }}
+    </div>
+  </div>
+</article>
+{% endblock %}

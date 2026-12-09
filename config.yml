@@ -1,0 +1,45 @@
+# Configuración general de la web. Los títulos de sección son provisionales:
+# se pueden cambiar aquí sin tocar nada más (no cambies el "slug" una vez publicada,
+# porque es parte de la dirección web).
+
+sitio:
+  nombre: Javi Valls
+  descripcion: Portfolio de Javi Valls.
+  url_base: https://javivalls.com
+  idioma: es
+  # Mientras sea true: aviso visible de borrador y la web pide a los buscadores
+  # que no la indexen. Pásalo a false solo cuando quieras publicarla de verdad.
+  borrador: false
+
+# Idiomas de los textos. El primero es el principal (archivo.md); los demás son
+# traducciones opcionales (archivo.ca.md, archivo.en.md...). Se muestran mediante pestañas, un idioma cada vez.
+idiomas:
+  - codigo: es
+    nombre: Español
+  - codigo: ca
+    nombre: Valencià
+  - codigo: en
+    nombre: English
+  - codigo: de
+    nombre: Deutsch
+
+secciones:
+  - slug: forma-en-disputa
+    titulo: Cuaderno de reflexiones
+    subtitulo: La forma en disputa
+  - slug: diario
+    titulo: Diario de viaje
+    subtitulo: Obras figurativas
+  - slug: laboratorio
+    titulo: Laboratorio de formas y procesos
+    subtitulo: ""
+
+paginas:
+  - slug: bio
+    titulo: Bio
+  - slug: contacto
+    titulo: Contacto
+
+# Obra que aparece en la página de inicio, con el formato  seccion/obra
+# Si se deja vacío, se usa la primera obra que haya.
+portada: diario/tornado

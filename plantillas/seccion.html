@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import imagen %}
+{% block contenido %}
+<div class="encabezado-seccion">
+  <h1>{{ seccion.titulo }}</h1>
+  {% if seccion.subtitulo %}<p class="subtitulo">{{ seccion.subtitulo }}</p>{% endif %}
+  <p><a href="/{{ seccion.slug }}/statement/">Leer el statement</a></p>
+</div>
+{% if obras %}
+<ul class="galeria">
+  {% for obra in obras %}
+  <li>
+    <a href="{{ obra.url }}">
+      <span class="marco">{{ imagen(obra.principal, "(min-width: 60rem) 25vw, (min-width: 36rem) 45vw, 90vw") }}</span>
+      <span class="leyenda">{{ obra.titulo }}, {{ obra.anio }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="vacio">Todavía no hay obras publicadas en esta sección.</p>
+{% endif %}
+{% endblock %}

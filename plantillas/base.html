@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{ sitio.idioma }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ titulo_pagina }}</title>
+<meta name="description" content="{{ descripcion }}">
+{% if sitio.borrador %}
+<meta name="robots" content="noindex, nofollow">
+{% endif %}
+<link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+{% if sitio.borrador %}
+<p class="borrador">Borrador: contenido provisional, no visible en buscadores.</p>
+{% endif %}
+<header class="cabecera">
+  <a class="nombre" href="/">{{ sitio.nombre }}</a>
+  <nav aria-label="Principal">
+    <ul>
+      {% for s in secciones %}
+      <li><a href="/{{ s.slug }}/"{% if actual == s.slug %} aria-current="page"{% endif %}>{{ s.titulo }}</a></li>
+      {% endfor %}
+      {% for p in paginas %}
+      <li><a href="/{{ p.slug }}/"{% if actual == p.slug %} aria-current="page"{% endif %}>{{ p.titulo }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>
+<main id="contenido">
+{% block contenido %}{% endblock %}
+</main>
+<footer class="pie">
+  <p>© {{ anio_actual }} {{ sitio.nombre }}</p>
+</footer>
+<script src="/js/interacciones.js" defer></script>
+</body>
+</html>

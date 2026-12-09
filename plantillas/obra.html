@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import imagen, ficha, textos_multilingues %}
+{% block contenido %}
+<article class="obra">
+  <div class="obra-imagenes">
+    {% for img in obra.imagenes %}
+    <a href="{{ img.grande }}">{{ imagen(img, "(min-width: 60rem) 60vw, 100vw", "eager" if loop.first else "lazy") }}</a>
+    {% endfor %}
+  </div>
+  <div class="obra-texto">
+    <p class="migas"><a href="/{{ seccion.slug }}/">{{ seccion.titulo }}</a></p>
+    <h1>{{ obra.titulo }}</h1>
+    {{ ficha(obra) }}
+    <div class="texto">{{ textos_multilingues(obra.textos) }}</div>
+  </div>
+</article>
+<nav class="vecinas" aria-label="Obras de la sección">
+  {% if anterior %}<a href="{{ anterior.url }}" rel="prev">Anterior: {{ anterior.titulo }}</a>{% else %}<span></span>{% endif %}
+  {% if siguiente %}<a href="{{ siguiente.url }}" rel="next">Siguiente: {{ siguiente.titulo }}</a>{% endif %}
+</nav>
+{% endblock %}

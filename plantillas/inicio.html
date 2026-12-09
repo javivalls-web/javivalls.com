@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import imagen %}
+{% block contenido %}
+<div class="inicio">
+{% if portada %}
+<figure class="portada">
+  <a href="{{ portada.url }}">{{ imagen(portada.principal, "(min-width: 60rem) 60vw, 100vw", "eager") }}</a>
+  <figcaption>
+    <a href="{{ portada.url }}">{{ portada.titulo }}</a>, {{ portada.anio }}
+  </figcaption>
+</figure>
+{% endif %}
+<ul class="indice">
+  {% for s in secciones %}
+  <li>
+    <a href="/{{ s.slug }}/">{{ s.titulo }}</a>
+    {% if s.subtitulo %}<span>{{ s.subtitulo }}</span>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+</div>
+{% endblock %}

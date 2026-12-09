@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "_macros.html" import textos_multilingues %}
+{% block contenido %}
+<article class="pagina-texto">
+  {% if migas %}<p class="migas"><a href="/{{ migas.slug }}/">{{ migas.titulo }}</a></p>{% endif %}
+  <h1>{{ encabezado }}</h1>
+  <div class="texto">{{ textos_multilingues(textos) }}</div>
+</article>
+{% endblock %}
