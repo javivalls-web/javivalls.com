@@ -25,13 +25,13 @@ idiomas:
 
 secciones:
   - slug: forma-en-disputa
-    titulo: Cuaderno de reflexiones
-    subtitulo: La forma en disputa
+    titulo: La forma en disputa
+    subtitulo: ""
   - slug: diario
     titulo: Diario de viaje
-    subtitulo: Obras figurativas
+    subtitulo: ""
   - slug: laboratorio
-    titulo: Laboratorio de formas y procesos
+    titulo: Laboratorio
     subtitulo: ""
 
 paginas:

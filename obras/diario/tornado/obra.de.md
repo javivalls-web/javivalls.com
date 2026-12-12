@@ -1,5 +1,5 @@
-Es gibt Tornados, die kommen, um jedes Ding an den Platz zu stellen, an dem es immer hätte sein sollen.
+Vielleicht gibt es Tornados, die kommen, um alles an den Platz zu rücken, an dem es schon immer hätte sein sollen.
 
-Das ist Marta für mich: Sie ist in mein Leben getreten, und statt Schmetterlingen wirbelte in meinem Bauch ein ganzer Tornado.
+Als Marta in mein Leben trat, begann ich ihr bald zu sagen, dass ich keine Schmetterlinge im Bauch hatte: Was ich in mir spürte, war ein ganzer Tornado.
 
-Ein Tornado, der Ruhe gebracht und ein Zuhause gebaut hat.
+Ein Tornado, der Ruhe gebracht und ein Zuhause geschaffen hat.
