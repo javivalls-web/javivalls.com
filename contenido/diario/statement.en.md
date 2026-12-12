@@ -1,5 +1,5 @@
-These paintings come from things that happen to me: experiences, desires, people and things I admire. There comes a moment when what I want to tell needs a specific image, and painting is my way of giving it one.
+There are things that happen to me, people I meet, places, wishes or images that stay with me. Sometimes, after a while, I feel the need to do something with them. These paintings come from there.
 
-Here I do know from the start what I want to depict. I observe, and I work until the image is properly resolved.
+Here I usually know what I want to depict. I have a memory, a scene or an idea in mind, and I look for a way to turn it into an image. I observe, draw, try things out and keep working until I find something that feels right to me.
 
-And I call it a travel diary because I see life as a journey. Each piece comes with the story of where it comes from.
+I call it Travel Diary because I like to think of life as the accumulation of experiences, encounters and memories. Each painting holds something from that journey, and that's why I like to share the story behind it.

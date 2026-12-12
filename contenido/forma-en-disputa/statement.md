@@ -1,7 +1,8 @@
-Pinto sobre papel y madera, nuevos o reutilizados, con óleo, grafito, rotulador permanente, acrílico, esmalte, cera, spray y lo que se me cruce por el camino. Pinto, borro, rasco, lijo y recupero capas anteriores… No empiezo con una forma pensada, lo que hago depende de lo que ha quedado antes y del impulso propio de cada momento.
+Parto de una mancha, un gesto o algo que quiero probar, y dejo que el trabajo avance sin saber cómo será la pieza al final.
 
-Con el tiempo, algunas formas aguantan. Siguen ahí después de muchos cambios y empiezan a ordenar todo lo demás. Acaban pareciendo un animal, una planta o un icono que yo no había buscado: aparecen y se quedan, o desaparecen.
+Trabajo sobre papel y madera, nuevos o reutilizados, con óleo, grafito, rotulador, acrílico, esmalte, cera y spray. Pinto, dibujo, borro, rasco, lijo, cubro y vuelvo a intervenir sobre lo ya hecho.
 
-Termino una obra cuando seguir trabajándola ya no la mejora, sino que le quita coherencia. Ese momento no se planifica, sino que se reconoce conforme se va acercando.
+En el proceso surgen formas que no había buscado, y a veces reconozco en ellas animales, plantas o símbolos. Algunas desaparecen al cubrirlas; otras permanecen y se transforman. No intento conducirlas hacia una imagen determinada, sino dejar que convivan, se relacionen y encuentren su lugar unas junto a otras. De ahí el nombre de \*La forma en disputa\*: se superponen, se contradicen y cambian, y ninguna se impone de antemano.
 
-Me interesa lo contrario de la imagen rápida: el tiempo, hacer las cosas a mano una y otra vez, revisar, y lo que se descubre por el camino. Por eso acabo teniendo un vínculo muy especial con cada obra, ya que cada una tiene un proceso único.
+La pieza llega a su fin cuando alcanza un equilibrio en el que nada sobra y nada falta. Hasta entonces vuelvo sobre ella; la disputa, más que resolverse, se estabiliza.
+

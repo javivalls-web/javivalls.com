@@ -1,5 +1,5 @@
-Sóc Javi Valls i visc a Oliva, València. Vaig estudiar belles arts i arquitectura. Hui pinte, dibuixe, esculpisc, dissenye i, sobretot, explore, jugue i aprenc amb diferents processos i formes.
+Sóc Javi Valls i visc a Oliva, València. Vaig estudiar Belles Arts i Arquitectura. Pinte, dibuixe, esculpisc i dissenye, i mai no he sentit la necessitat de limitar-me a una sola disciplina: m'agrada fer coses amb les mans, provar i aprendre pel camí.
 
-A més, done classes en graus de Fusta i Moble, cosa que em manté a prop dels materials i de com es fabriquen les coses.
+També done classes en cicles de Fusta i Moble, una faena que m'agrada i que em manté a prop dels materials i de com es fan les coses. Al meu taller hi ha fusta, paper i eines.
 
-Al meu taller trobaràs fusta, paper i tota mena de tècniques gràfiques i pictòriques que van alternant-se o compartint protagonisme en cada peça. Algunes comencen amb una història que vull contar; altres, amb la pròpia matèria, i la forma apareix mentre treballe.
+Dedicar temps a aquestes coses em permet pensar, jugar, equivocar-me i parar atenció a detalls que, d'una altra manera, potser passarien desapercebuts.

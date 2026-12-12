@@ -1,3 +1,5 @@
-Aquí hago pruebas con materiales, formas y procesos que todavía no tienen una línea propia.
+Este es un lugar para probar cosas.
 
-No hay un hilo único. Cada prueba se muestra tal como es.
+Aquí experimento con materiales, formas y herramientas. Algunas pruebas funcionan, otras no llevan a ninguna parte y otras simplemente me despiertan curiosidad.
+
+No hay un tema común ni una dirección que seguir, y tampoco necesito que todo acabe convirtiéndose en una obra. Me gusta conservar y mostrar estos ensayos tal como son, con lo que tienen de búsqueda, descubrimiento o simple juego.

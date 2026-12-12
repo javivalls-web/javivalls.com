@@ -1,7 +1,14 @@
-Ich male auf Papier und Holz, neu oder wiederverwendet, mit Öl, Graphit, Permanentmarker, Acryl, Lack, Wachs, Spray und allem, was mir sonst in die Hände fällt. Ich male, lösche, kratze, schleife und hole frühere Schichten wieder hervor … Ich beginne nicht mit einer geplanten Form: Was ich tue, hängt davon ab, was vorher übrig geblieben ist, und vom Impuls des jeweiligen Moments.
+Ich beginne mit einem Fleck, einer Geste oder etwas, das ich ausprobieren möchte, und lasse die Arbeit ihren Lauf nehmen, ohne zu wissen, wie das fertige Stück aussehen wird.
 
-Mit der Zeit halten manche Formen stand. Sie bleiben auch nach vielen Veränderungen bestehen und beginnen, alles andere zu ordnen. Am Ende sehen sie aus wie ein Tier, eine Pflanze oder ein Zeichen, die ich nicht gesucht hatte: Sie tauchen auf und bleiben, oder sie verschwinden.
 
-Ein Werk ist für mich fertig, wenn weiteres Arbeiten es nicht mehr verbessert, sondern ihm die Stimmigkeit nimmt. Diesen Moment kann man nicht planen; man erkennt ihn, je näher er rückt.
 
-Mich interessiert das Gegenteil des schnellen Bildes: Zeit, Arbeit von Hand, immer wieder, das Überprüfen und das, was man unterwegs entdeckt. Deshalb habe ich zu jedem Werk eine ganz besondere Bindung, denn jedes hat seinen eigenen, einmaligen Prozess.
+Ich arbeite auf Papier und Holz, sowohl neuem als auch wiederverwendetem, mit Ölfarbe, Graphit, Filzstift, Acryl, Lack, Wachs und Sprühfarbe. Ich male, zeichne, radiere, kratze, schleife, überdecke und bearbeite immer wieder, was ich bereits gemacht habe.
+
+
+
+Im Laufe des Prozesses entstehen Formen, nach denen ich nicht gesucht habe. Manchmal erkenne ich darin Tiere, Pflanzen oder Symbole. Einige verschwinden unter einer neuen Schicht, andere bleiben bestehen und verändern sich. Ich versuche nicht, sie zu einem bestimmten Bild hinzuführen, sondern lasse sie nebeneinander bestehen, miteinander in Beziehung treten und ihren Platz finden. Daher kommt der Titel \*Die umkämpfte Form\*: Die Formen überlagern und widersprechen einander, verändern sich, und keine setzt sich von vornherein durch.
+
+
+
+Ein Stück ist dann fertig, wenn es ein Gleichgewicht erreicht hat, in dem nichts fehlt und nichts überflüssig ist. Bis dahin kehre ich immer wieder zu ihm zurück; der Konflikt löst sich nicht auf, sondern kommt zur Ruhe.
+

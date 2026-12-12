@@ -1,5 +1,5 @@
-Estas pinturas nacen de cosas que me pasan: experiencias, deseos, personas y cosas que admiro. Hay un momento en que lo que quiero contar necesita una imagen concreta, y pintar es mi manera de dársela.
+Hay cosas que me pasan, personas que conozco, lugares, deseos o imágenes que se quedan conmigo. A veces, pasado un tiempo, siento la necesidad de hacer algo con ellas. Estas pinturas nacen de ahí.
 
-Aquí sí sé desde el principio lo que quiero representar. Observo y trabajo hasta resolver bien la imagen.
+Aquí suelo saber qué quiero representar. Tengo un recuerdo, una escena o una idea en la cabeza y busco cómo convertirla en imagen. Observo, dibujo, pruebo y trabajo hasta dar con algo que me parezca que funciona.
 
-Y lo llamo diario de viaje porque entiendo la vida como un viaje. Cada obra va acompañada de la historia de dónde viene.
+Lo llamo Diario de viaje porque me gusta pensar que vivir es ir acumulando experiencias, encuentros y recuerdos. Cada pintura guarda algo de ese recorrido, y por eso me interesa acompañarla de la historia que hay detrás.

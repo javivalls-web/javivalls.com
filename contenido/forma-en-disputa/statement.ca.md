@@ -1,7 +1,8 @@
-Pinte sobre paper i fusta, nous o reutilitzats, amb oli, grafit, retolador permanent, acrílic, esmalt, cera, esprai i el que se'm creue pel camí. Pinte, esborre, rasque, llime i recupere capes anteriors… No comence amb una forma pensada: el que faig depén del que ha quedat abans i de l'impuls propi de cada moment.
+Partisc d’una taca, un gest o alguna cosa que vull provar, i deixe que el treball avance sense saber com serà la peça al final.
 
-Amb el temps, algunes formes aguanten. Continuen allí després de molts canvis i comencen a ordenar tota la resta. Acaben semblant un animal, una planta o una icona que jo no havia buscat: apareixen i es queden, o desapareixen.
+Treball sobre paper i fusta, nous o reutilitzats, amb oli, grafit, retolador, acrílic, esmalt, cera i esprai. Pinte, dibuixe, esborre, rasque, llije, cobrisc i torne a intervenir sobre allò que ja havia fet.
 
-Acabe una obra quan continuar treballant-la ja no la millora, sinó que li lleva coherència. Eixe moment no es planifica, sinó que es reconeix a mesura que s'hi va acostant.
+Durant el procés sorgeixen formes que no havia buscat, i de vegades hi reconec animals, plantes o símbols. Algunes desapareixen en cobrir-les; altres romanen i es transformen. No intente conduir-les cap a una imatge determinada, sinó deixar que convisquen, es relacionen i troben el seu lloc les unes al costat de les altres. D’ací ve el nom de \*La forma en disputa\*: se superposen, es contradiuen i canvien, i cap no s’imposa per endavant.
 
-M'interessa el contrari de la imatge ràpida: el temps, fer les coses a mà una vegada i una altra, revisar, i el que es descobreix pel camí. Per això acabe tenint un vincle molt especial amb cada obra, ja que cada una té un procés únic.
+La peça arriba al final quan assoleix un equilibri en què no sobra ni falta res. Fins aleshores torne sobre ella; la disputa, més que resoldre’s, s’estabilitza.
+

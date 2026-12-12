@@ -1,5 +1,5 @@
-I'm Javi Valls and I live in Oliva, Valencia. I studied fine arts and architecture. Today I paint, draw, sculpt, design and, above all, explore, play and learn with different processes and forms.
+I'm Javi Valls and I live in Oliva, Valencia. I studied Fine Arts and Architecture. I paint, draw, sculpt and design, and I've never felt the need to limit myself to a single discipline: I like making things with my hands, experimenting and learning along the way.
 
-I also teach vocational courses in Wood and Furniture, which keeps me close to materials and to how things are made.
+I also teach on vocational courses in Wood and Furniture, a job I enjoy that keeps me close to materials and to how things are made. In my studio there is wood, paper and tools.
 
-In my studio you'll find wood, paper and all kinds of graphic and pictorial techniques that take turns or share the leading role in each piece. Some begin with a story I want to tell; others, with the material itself, and the form appears while I work.
+Spending time doing these things gives me room to think, play, make mistakes and pay attention to details that might otherwise go unnoticed.
