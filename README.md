@@ -3,7 +3,7 @@
 Esta carpeta contiene un generador sencillo en Python. Tú editas textos y fotos; el script
 `build.py` crea la web completa (HTML y CSS planos) en la carpeta `site/`.
 
-**Estado: versión de trabajo con identidad visual neutra y editorial.** La web sigue siendo un borrador y no está publicada ni conectada a javivalls.com.
+**Estado:** portfolio publicado mediante GitHub Pages. Los cambios se editan en los archivos fuente y se publican al subirlos a la rama `main`.
 
 ## Qué necesitas (Windows)
 
@@ -100,3 +100,12 @@ En cada visita a BIO se elige una fotografía al azar, evitando repetir la últi
   se cargan desde Google Fonts; si se prefiere no depender de ese servicio, habrá que alojarlas localmente.
 - Se han probado el generador y las páginas en Linux con un navegador automático. **No se ha
   probado en Windows**: si algo falla, copia el mensaje de error tal cual.
+
+
+## SEO y publicación
+
+El generador crea automáticamente títulos y descripciones por página, URL canónica, etiquetas Open Graph y Twitter Cards, datos estructurados para la persona y las obras, `robots.txt` y `sitemap.xml`. Las páginas sin contenido publicado (por ejemplo, secciones sin obras y Contacto mientras conserve el texto provisional) llevan `noindex` y no se incluyen en el sitemap.
+
+Las traducciones se presentan como pestañas dentro de la misma URL; por eso no se generan etiquetas `hreflang` ni páginas indexables independientes por idioma. Para posicionar cada idioma como una página separada habría que cambiar la arquitectura de URLs.
+
+Después de modificar el proyecto, ejecuta `py build.py` para regenerar `site/`. GitHub Actions vuelve a generar esa carpeta al publicar en `main`.

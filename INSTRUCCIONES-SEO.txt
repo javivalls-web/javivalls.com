@@ -1,0 +1,13 @@
+ACTUALIZACIÓN SEO DE JAVIVALLS.COM
+
+1. Haz una copia de seguridad de tu carpeta actual.
+2. Extrae el contenido de este ZIP dentro de tu carpeta local javivalls.com y acepta sobrescribir los archivos.
+3. NO sustituyas ni elimines la carpeta oculta .git: este ZIP no la incluye.
+4. Abre CMD dentro de javivalls.com y ejecuta: py build.py
+5. Para revisar la web localmente, ejecuta: py build.py --servir
+6. Si todo está correcto, abre GitHub Desktop, revisa los cambios, crea un Commit y pulsa Push origin.
+7. GitHub Actions volverá a generar la web y la publicará.
+
+La carpeta site/ no se incluye porque es una carpeta generada. El comando py build.py la reconstruye con las dependencias reales de tu ordenador.
+
+Nota: Contacto y las páginas de sección sin obras se marcan temporalmente como noindex y se excluyen del sitemap. Cuando añadas el correo de contacto y publiques obras en esas secciones, se podrán indexar automáticamente.

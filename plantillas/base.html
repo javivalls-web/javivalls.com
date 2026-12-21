@@ -5,9 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ titulo_pagina }}</title>
 <meta name="description" content="{{ descripcion }}">
-{% if sitio.borrador %}
-<meta name="robots" content="noindex, nofollow">
-{% endif %}
+<meta name="robots" content="{{ meta_robots|default('index, follow') }}">
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="{{ sitio.nombre }}">
+<meta property="og:type" content="{{ og_type|default('website') }}">
+<meta property="og:title" content="{{ titulo_pagina }}">
+<meta property="og:description" content="{{ descripcion }}">
+<meta property="og:url" content="{{ canonical_url }}">
+{% if og_image %}<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:alt" content="{{ og_image_alt|default(titulo_pagina) }}">{% endif %}
+<meta name="twitter:card" content="{{ 'summary_large_image' if og_image else 'summary' }}">
+<meta name="twitter:title" content="{{ titulo_pagina }}">
+<meta name="twitter:description" content="{{ descripcion }}">
+{% if og_image %}<meta name="twitter:image" content="{{ og_image }}">{% endif %}
+{% if datos_estructurados %}<script type="application/ld+json">{{ datos_estructurados|tojson }}</script>{% endif %}
 <link rel="stylesheet" href="/css/estilo.css">
 </head>
 <body>

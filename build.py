@@ -304,16 +304,21 @@ class Generador:
         )
         self.urls = []
 
-    def escribir(self, url: str, plantilla: str, **contexto):
-        contexto.setdefault("sitio", self.config["sitio"])
+    def escribir(self, url: str, plantilla: str, *, indexable: bool = True, **contexto):
+        sitio = self.config["sitio"]
+        base = str(sitio.get("url_base", "")).rstrip("/")
+        contexto.setdefault("sitio", sitio)
         contexto.setdefault("secciones", self.config["secciones"])
         contexto.setdefault("paginas", self.config["paginas"])
         contexto.setdefault("anio_actual", datetime.date.today().year)
+        contexto.setdefault("canonical_url", f"{base}{url}")
+        contexto.setdefault("meta_robots", "index, follow" if indexable and not sitio.get("borrador", True) else "noindex, follow")
         html = self.entorno.get_template(plantilla).render(**contexto)
         destino = SALIDA / url.strip("/") / "index.html" if url != "/" else SALIDA / "index.html"
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(html, encoding="utf-8")
-        self.urls.append(url)
+        if indexable and not sitio.get("borrador", True):
+            self.urls.append(url)
 
 
 def construir() -> None:
@@ -364,35 +369,68 @@ def _construir() -> None:
         print(f"  Aviso: la portada '{clave}' no existe; se usa la primera obra disponible.")
     if portada is None and todas:
         portada = todas[0]
-    gen.escribir("/", "inicio.html", titulo_pagina=config["sitio"]["nombre"],
-                 descripcion=config["sitio"].get("descripcion", ""), actual="", portada=portada)
+    persona_jsonld = {
+        "@context": "https://schema.org", "@type": "Person",
+        "name": config["sitio"]["nombre"], "url": f"{str(config['sitio'].get('url_base', '')).rstrip('/')}/",
+        "description": config["sitio"].get("descripcion", ""),
+        "address": {"@type": "PostalAddress", "addressLocality": "Oliva", "addressRegion": "Comunitat Valenciana", "addressCountry": "ES"}
+    }
+    imagen_portada = f"{str(config['sitio'].get('url_base', '')).rstrip('/')}{portada['principal']['grande']}" if portada else ""
+    gen.escribir("/", "inicio.html", titulo_pagina="Javi Valls — Pintura, dibujo y procesos de trabajo",
+                 descripcion=config["sitio"].get("descripcion", ""), actual="", portada=portada,
+                 og_image=imagen_portada, datos_estructurados=persona_jsonld)
 
     # Secciones, statements y obras
     for seccion in config["secciones"]:
         obras = obras_por_seccion[seccion["slug"]]
         titulo_seccion = f"{seccion['titulo']} | {config['sitio']['nombre']}"
-        gen.escribir(f"/{seccion['slug']}/", "seccion.html", titulo_pagina=titulo_seccion,
-                     descripcion=seccion.get("subtitulo") or seccion["titulo"],
-                     actual=seccion["slug"], seccion=seccion, obras=obras)
+        descripciones_seccion = {
+            "forma-en-disputa": "Pinturas sobre papel y madera: experimentación con formas, capas, materiales y procesos de trabajo de Javi Valls.",
+            "diario": "Pinturas de Javi Valls nacidas de experiencias, recuerdos, personas, lugares e imágenes que permanecen en la memoria.",
+            "laboratorio": "Pruebas y experimentos de Javi Valls con materiales, herramientas, formas y procesos de trabajo."
+        }
+        imagen_seccion = (f"{str(config['sitio'].get('url_base', '')).rstrip('/')}{obras[0]['principal']['grande']}"
+                          if obras else "")
+        gen.escribir(f"/{seccion['slug']}/", "seccion.html", titulo_pagina=f"{seccion['titulo']} — Javi Valls",
+                     descripcion=descripciones_seccion.get(seccion["slug"], seccion["titulo"] + " — Javi Valls"),
+                     actual=seccion["slug"], seccion=seccion, obras=obras, og_image=imagen_seccion,
+                     indexable=bool(obras))
 
         _, textos = cargar_textos(CONTENIDO / seccion["slug"] / "statement", config["idiomas"])
         if not textos:
             principal = config["idiomas"][0]
             textos = [{"codigo": principal["codigo"], "nombre": principal["nombre"],
                        "html": Markup("<p>Statement pendiente de redactar.</p>")}]
+        descripciones_statement = {
+            "forma-en-disputa": "Javi Valls explica su proceso de trabajo con manchas, gestos, formas y materiales sobre papel y madera.",
+            "diario": "El proceso y las historias detrás de las pinturas reunidas en Diario de viaje, de Javi Valls.",
+            "laboratorio": "Una aproximación a las pruebas, materiales y procesos que Javi Valls explora en su taller."
+        }
         gen.escribir(f"/{seccion['slug']}/statement/", "texto.html",
-                     titulo_pagina=f"Statement | {seccion['titulo']} | {config['sitio']['nombre']}",
-                     descripcion=f"Statement de {seccion['titulo']}", actual=seccion["slug"],
-                     encabezado="Statement", migas=seccion, textos=textos)
+                     titulo_pagina=f"{seccion['titulo']} — Texto | Javi Valls",
+                     descripcion=descripciones_statement.get(seccion["slug"], f"Texto sobre {seccion['titulo']} de Javi Valls"),
+                     actual=seccion["slug"], encabezado="Texto", migas=seccion, textos=textos,
+                     og_image=imagen_seccion,
+                     indexable=bool(cargar_textos(CONTENIDO / seccion["slug"] / "statement", config["idiomas"])[1]))
 
         for posicion, obra in enumerate(obras):
             anterior = obras[posicion - 1] if posicion > 0 else None
             siguiente = obras[posicion + 1] if posicion < len(obras) - 1 else None
+            url_absoluta = f"{str(config['sitio'].get('url_base', '')).rstrip('/')}{obra['url']}"
+            imagen_absoluta = f"{str(config['sitio'].get('url_base', '')).rstrip('/')}{obra['principal']['grande']}"
+            obra_jsonld = {
+                "@context": "https://schema.org", "@type": "VisualArtwork",
+                "name": obra["titulo"], "creator": {"@type": "Person", "name": config["sitio"]["nombre"]},
+                "dateCreated": obra["anio"], "artMedium": obra["tecnica"],
+                "image": imagen_absoluta, "url": url_absoluta,
+                "description": f"{obra['titulo']}, {obra['anio']}. {obra['tecnica']}, {obra['medidas']}."
+            }
             gen.escribir(obra["url"], "obra.html",
-                         titulo_pagina=f"{obra['titulo']}, {obra['anio']} | {config['sitio']['nombre']}",
+                         titulo_pagina=f"{obra['titulo']} ({obra['anio']}) — Javi Valls",
                          descripcion=f"{obra['titulo']}, {obra['anio']}. {obra['tecnica']}, {obra['medidas']}.",
                          actual=seccion["slug"], seccion=seccion, obra=obra,
-                         anterior=anterior, siguiente=siguiente)
+                         anterior=anterior, siguiente=siguiente, og_image=imagen_absoluta,
+                         og_type="article", datos_estructurados=obra_jsonld)
 
     # Páginas sueltas (BIO, contacto)
     fotos_bio = cargar_fotos_bio()
@@ -403,18 +441,27 @@ def _construir() -> None:
             textos = [{"codigo": principal["codigo"], "nombre": principal["nombre"],
                        "html": Markup("<p>Texto pendiente.</p>")}]
         plantilla = "bio.html" if pagina["slug"] == "bio" else "texto.html"
-        contexto = {"titulo_pagina": f"{pagina['titulo']} | {config['sitio']['nombre']}",
-                    "descripcion": pagina["titulo"], "actual": pagina["slug"],
-                    "encabezado": pagina["titulo"], "migas": None, "textos": textos}
+        descripciones_paginas = {
+            "bio": "Javi Valls vive y trabaja en Oliva, Valencia. Conoce su trayectoria, su taller y su relación con los materiales y el trabajo manual.",
+            "contacto": "Información de contacto de Javi Valls."
+        }
+        contenido_pendiente = any("Texto pendiente" in str(bloque["html"]) for bloque in textos)
+        contexto = {"titulo_pagina": f"{pagina['titulo']} — Javi Valls",
+                    "descripcion": descripciones_paginas.get(pagina["slug"], pagina["titulo"] + " — Javi Valls"),
+                    "actual": pagina["slug"], "encabezado": pagina["titulo"],
+                    "migas": None, "textos": textos}
         if pagina["slug"] == "bio":
             contexto["fotos"] = fotos_bio
-        gen.escribir(f"/{pagina['slug']}/", plantilla, **contexto)
+            if fotos_bio:
+                contexto["og_image"] = f"{str(config['sitio'].get('url_base', '')).rstrip('/')}{fotos_bio[0]['grande']}"
+        gen.escribir(f"/{pagina['slug']}/", plantilla, indexable=not contenido_pendiente, **contexto)
 
     # 404, robots y sitemap
     html_404 = gen.entorno.get_template("404.html").render(
         sitio=config["sitio"], secciones=config["secciones"], paginas=config["paginas"],
-        anio_actual=datetime.date.today().year, titulo_pagina="Página no encontrada",
-        descripcion="", actual="")
+        anio_actual=datetime.date.today().year, titulo_pagina="Página no encontrada — Javi Valls",
+        descripcion="", actual="", canonical_url=f"{str(config['sitio'].get('url_base', '')).rstrip('/')}/404.html",
+        meta_robots="noindex, follow")
     (SALIDA / "404.html").write_text(html_404, encoding="utf-8")
 
     sitio = config["sitio"]

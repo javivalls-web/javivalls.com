@@ -4,7 +4,7 @@
 
 sitio:
   nombre: Javi Valls
-  descripcion: Portfolio de Javi Valls.
+  descripcion: Pintura, dibujo y experimentación con materiales sobre papel y madera. Portfolio de Javi Valls, desde Oliva, Valencia.
   url_base: https://javivalls.com
   idioma: es
   # Mientras sea true: aviso visible de borrador y la web pide a los buscadores
