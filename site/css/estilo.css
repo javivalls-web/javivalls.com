@@ -84,7 +84,12 @@ h2 { font-size: clamp(1.85rem, 3vw, 2.8rem); }
 .obra { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 25rem); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: start; max-width: 82rem; margin-top: .75rem; }
 .obra-imagenes { display: grid; gap: 1.5rem; }
 .obra-imagenes a { display: block; }
-.obra-imagenes img { width: auto; max-width: 100%; height: auto; max-height: calc(100vh - 8.5rem); }
+.obra-imagenes img {
+  width: auto;
+  max-width: min(100%, 20rem);
+  height: auto;
+  max-height: calc(100vh - 8.5rem);
+}
 .obra-imagenes a:first-child { position: sticky; top: 1rem; }
 .obra-imagenes:has(a:nth-child(2)) a:first-child { position: static; }
 .migas { margin: 0 0 .65rem; color: var(--tinta-suave); font: .85rem/1.5 var(--sans); }

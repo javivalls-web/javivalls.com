@@ -1,0 +1,1 @@
+Eine dunkelblaue Form mit zahlreichen Ausläufern breitet sich vom Zentrum der Komposition aus. Im Hintergrund bilden horizontale Streifen in Creme- und Hellgrautönen eine geschichtete Fläche. Der Kontrast zwischen der unregelmäßigen Silhouette und dem geordneten Hintergrund strukturiert das Bild.

@@ -1,0 +1,1 @@
+Zwei vertikale Strukturen durchziehen die Komposition und tragen eine Abfolge ovaler Formen, die zu beiden Seiten angeordnet sind. Vor dem dunklen Hintergrund verbinden sich bläuliche und graue Töne mit kleinen rosafarbenen Akzenten. Ein heller Streifen schließt das Bild am unteren Rand ab.

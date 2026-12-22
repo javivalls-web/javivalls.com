@@ -1,0 +1,1 @@
+Dues estructures verticals recorren la composició i sostenen una successió de formes ovalades disposades a banda i banda. Sobre el fons fosc, els tons blavosos i grisos es combinen amb xicotets accents rosats. Una franja clara tanca la imatge per la part inferior.

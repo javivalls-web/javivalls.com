@@ -1,0 +1,1 @@
+Two vertical structures run through the composition, supporting a succession of oval forms arranged on either side. Against the dark background, bluish and grey tones are combined with small touches of pink. A pale band closes the image at the bottom.

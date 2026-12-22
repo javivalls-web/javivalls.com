@@ -1,0 +1,1 @@
+A dark blue form, branching into multiple points, expands from the centre of the composition. Behind it, horizontal bands in cream and light grey create a layered background. The contrast between the irregular silhouette and the ordered background structures the image.

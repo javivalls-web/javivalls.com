@@ -1,0 +1,1 @@
+Eine große graue Kreisform nimmt den oberen Teil der Komposition ein. Darunter erheben sich drei längliche, dunkle Formen aus einer schwarzen Basis und heben sich vom hellen Hintergrund ab. Der Kontrast zwischen den vertikalen Figuren und dem Kreis lenkt den Blick auf die Mitte des Werks.

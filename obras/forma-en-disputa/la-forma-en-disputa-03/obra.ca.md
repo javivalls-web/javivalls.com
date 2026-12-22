@@ -1,0 +1,1 @@
+Una forma blava fosca, ramificada en múltiples puntes, s’expandeix des del centre de la composició. Al darrere, franges horitzontals en tons crema i gris clar formen un fons estratificat. El contrast entre la silueta irregular i el fons ordenat estructura la imatge.

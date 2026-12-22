@@ -1,0 +1,1 @@
+Una gran forma circular grisa ocupa la part superior de la composició. Davall, tres formes fosques i allargades s’alcen sobre una base negra, retallades sobre un fons clar. El contrast entre les figures verticals i el cercle concentra l’atenció al centre de la peça.
