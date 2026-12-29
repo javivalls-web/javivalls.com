@@ -29,13 +29,10 @@ idiomas:
 secciones:
   - slug: forma-en-disputa
     titulo: La forma en disputa
-    subtitulo: "Pintura sobre madera y papel."
   - slug: diario
     titulo: Diario de viaje
-    subtitulo: "Pinturas nacidas de recuerdos, encuentros e imágenes que permanecen."
   - slug: laboratorio
     titulo: Laboratorio
-    subtitulo: ""
     visible: false
 
 paginas:

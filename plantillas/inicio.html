@@ -21,7 +21,6 @@
     {% if s.visible is not sameas false %}
     <div class="indice-item">
       <a href="/{{ s.slug }}/">{{ s.titulo }}</a>
-      {% if s.subtitulo %}<span>{{ s.subtitulo }}</span>{% endif %}
     </div>
     {% endif %}
     {% endfor %}

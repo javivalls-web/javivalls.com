@@ -1,5 +1,5 @@
 ---
-titulo: "El cuervo"
+titulo: "Cuervo"
 anio: "2023"
 tecnica: "Óleo sobre tablero de contrachapado"
 medidas: "60,5 × 40 cm"
@@ -8,11 +8,11 @@ visible: true
 alt: "Cuervo sobre un fondo blanco, con la silueta azulada de una casa de tejado a dos aguas."
 imagenes:
   - archivo: "01-principal.jpg"
-    alt: "Vista general de la pintura El cuervo: el ave sobre un fondo blanco con la silueta azulada de una casa."
+    alt: "Vista general de la pintura Cuervo: el ave sobre un fondo blanco con la silueta azulada de una casa."
   - archivo: "02-detalle-01.jpg"
-    alt: "Detalle de la pintura al óleo El cuervo."
+    alt: "Detalle de la pintura al óleo Cuervo."
   - archivo: "03-detalle-02.jpg"
-    alt: "Segundo detalle de la pintura al óleo El cuervo."
+    alt: "Segundo detalle de la pintura al óleo Cuervo."
 ---
 Mi fascinación por los cuervos apareció durante mi juventud, cuando, con poco más de veinte años, fui a vivir unos meses a Múnich. Allí eran aves habituales, algo a lo que no estaba acostumbrado en el lugar donde había crecido. Al principio me inspiraban bastante respeto. Su tamaño y su largo pico me imponían cierta distancia y, las primeras veces que me encontraba con ellos, procuraba pasar a su lado sin acercarme demasiado. Aquellos encuentros despertaron mi curiosidad y empecé a interesarme por ellos y a aprender sobre su comportamiento.
 

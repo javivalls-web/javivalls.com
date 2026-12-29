@@ -1,5 +1,5 @@
 ---
-titulo: "El gorrión"
+titulo: "Gorrión"
 anio: "2025"
 tecnica: "Grafito sobre papel"
 medidas: "A5 (14,8 × 21 cm)"
