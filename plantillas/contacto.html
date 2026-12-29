@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import textos_multilingues %}
+{% block contenido %}
+<article class="pagina-texto pagina-contacto">
+  <p class="sobrelinea">Javi Valls · Oliva, Valencia</p>
+  <h1>{{ encabezado }}</h1>
+  <div class="texto">{{ textos_multilingues(textos) }}</div>
+  {% if email_contacto %}
+  <p class="contacto-correo"><a href="mailto:{{ email_contacto }}">{{ email_contacto }}</a></p>
+  {% else %}
+  <p class="contacto-pendiente">El correo de contacto debe configurarse antes de publicar esta página.</p>
+  {% endif %}
+  {% if sitio.instagram_url %}<p class="contacto-instagram"><a href="{{ sitio.instagram_url }}" target="_blank" rel="me noopener noreferrer">{{ sitio.instagram_handle|default("Instagram") }}</a></p>{% endif %}
+</article>
+{% endblock %}

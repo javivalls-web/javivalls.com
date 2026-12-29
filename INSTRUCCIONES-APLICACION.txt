@@ -1,0 +1,20 @@
+APLICACIÓN Y PUBLICACIÓN DE ESTA VERSIÓN
+
+Esta entrega contiene la revisión actual de javivalls.com, la nueva descripción de «Diario de viaje» en cuatro idiomas y las fichas de «El cuervo» (2023) y «El gorrión» (2025), también traducidas a los cuatro idiomas.
+
+PARA PUBLICAR LAS DOS OBRAS NUEVAS:
+1. Copia las fotografías originales en las carpetas indicadas en INSTRUCCIONES-FOTOGRAFIAS-DIARIO.txt.
+2. En cada archivo obra.md, cambia visible: false por visible: true.
+3. Revisa los textos alternativos de las dos fotografías de detalle del cuervo cuando veas qué aparece en cada una.
+4. Abre una terminal en la carpeta principal del proyecto y ejecuta: py build.py --servir
+5. Comprueba las obras en http://localhost:8000, tanto en ordenador como en móvil.
+6. Detén el servidor con Ctrl+C y ejecuta: py build.py
+7. Sube los cambios del proyecto a la rama main de GitHub. GitHub Actions generará y publicará el contenido de site/.
+
+La ficha del cuervo está preparada para tres fotografías (una vista general y dos detalles); la del gorrión, para una fotografía o escaneo completo.
+
+IMPORTANTE:
+- Conserva la carpeta oculta .git del repositorio local.
+- No copies las fotos directamente a site/: añádelas a las carpetas de origen bajo obras/diario/.
+- No publiques las fichas sin incorporar antes las fotografías y activar visible: true.
+- El email de contacto actual es javiervallsarenas@gmail.com; cámbialo en config.yml si decides usar una dirección del dominio.

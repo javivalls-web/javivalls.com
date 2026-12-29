@@ -1,0 +1,6 @@
+Esta obra está preparada como borrador y no se publicará hasta incorporar sus fotografías.
+
+Gorrión:
+- 01-principal.jpg: fotografía o escaneo del dibujo completo.
+
+Cuando los archivos estén en esta carpeta, cambia visible: false por visible: true en obra.md y vuelve a generar la web.

@@ -1,10 +1,10 @@
 {% macro imagen(img, sizes, cargar="lazy") -%}
-<img src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="{{ sizes }}" width="{{ img.ancho }}" height="{{ img.alto }}" alt="{{ img.alt }}" loading="{{ cargar }}" decoding="async">
+<img src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="{{ sizes }}" width="{{ img.ancho }}" height="{{ img.alto }}" alt="{{ img.alt }}" loading="{{ cargar }}" decoding="async"{% if cargar == "eager" %} fetchpriority="high"{% endif %}>
 {%- endmacro %}
 
 {% macro ficha(obra) -%}
 <dl class="ficha">
-  <dt>Año</dt><dd>{{ obra.anio }}</dd>
+  {% if obra.anio %}<dt>Año</dt><dd>{{ obra.anio }}</dd>{% endif %}
   <dt>Técnica</dt><dd>{{ obra.tecnica }}</dd>
   <dt>Medidas</dt><dd>{{ obra.medidas }}</dd>
 </dl>
@@ -20,7 +20,11 @@
   </div>
   {% endif %}
   {% for t in textos %}
+  {% if textos|length > 1 %}
   <section class="idioma" id="panel-{{ loop.index }}" role="tabpanel" aria-labelledby="tab-{{ loop.index }}" lang="{{ t.codigo }}"{% if not loop.first %} hidden{% endif %}>
+  {% else %}
+  <section class="idioma" lang="{{ t.codigo }}">
+  {% endif %}
     {{ t.html }}
   </section>
   {% endfor %}

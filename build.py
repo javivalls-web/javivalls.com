@@ -38,7 +38,7 @@ SALIDA = RAIZ / ".site-nuevo"          # carpeta de trabajo; solo sustituye a "s
 ANCHOS = [480, 960, 1600]  # anchos (px) de las copias de cada imagen
 EXTENSIONES_IMAGEN = {".jpg", ".jpeg", ".png", ".webp"}
 SLUG_VALIDO = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-CAMPOS_OBRA = ["titulo", "anio", "tecnica", "medidas"]
+CAMPOS_OBRA = ["titulo", "tecnica", "medidas"]
 CODIGO_IDIOMA = re.compile(r"^[a-z]{2,3}$")
 IDIOMAS_DEFECTO = [
     {"codigo": "es", "nombre": "Español"},
@@ -257,19 +257,37 @@ def cargar_obras(seccion: dict, idiomas: list) -> list:
         if meta.get("visible", True) is False:
             print(f"  Obra oculta (visible: false): {rel(carpeta)}")
             continue
-        fotos = sorted(p for p in carpeta.iterdir() if p.suffix.lower() in EXTENSIONES_IMAGEN)
-        if not fotos:
-            raise ErrorContenido(f"{rel(carpeta)}: no hay ninguna imagen (.jpg, .png o .webp).")
+        manifiesto_imagenes = meta.get("imagenes")
+        fotos_con_alt = []
+        if manifiesto_imagenes is not None:
+            if not isinstance(manifiesto_imagenes, list) or not manifiesto_imagenes:
+                raise ErrorContenido(f"{rel(archivo)}: 'imagenes' debe ser una lista no vacía de archivos y textos alt.")
+            for elemento in manifiesto_imagenes:
+                if not isinstance(elemento, dict) or not elemento.get("archivo"):
+                    raise ErrorContenido(f"{rel(archivo)}: cada elemento de 'imagenes' necesita 'archivo' y, preferiblemente, 'alt'.")
+                nombre_foto = Path(str(elemento["archivo"]).strip()).name
+                foto = carpeta / nombre_foto
+                if not foto.is_file() or foto.parent != carpeta or foto.suffix.lower() not in EXTENSIONES_IMAGEN:
+                    raise ErrorContenido(f"{rel(archivo)}: no encuentro la imagen '{nombre_foto}' declarada en 'imagenes'.")
+                fotos_con_alt.append((foto, str(elemento.get("alt") or meta.get("alt") or meta["titulo"])))
+        else:
+            fotos = sorted(p for p in carpeta.iterdir() if p.suffix.lower() in EXTENSIONES_IMAGEN)
+            if not fotos:
+                raise ErrorContenido(f"{rel(carpeta)}: no hay ninguna imagen (.jpg, .png o .webp).")
+            titulo_provisional = str(meta["titulo"])
+            anio_provisional = str(meta.get("anio") or "").strip()
+            alt_provisional = str(meta.get("alt") or (f"{titulo_provisional}, {anio_provisional}" if anio_provisional else titulo_provisional))
+            fotos_con_alt = [(foto, alt_provisional if indice == 0 else f"Detalle de {titulo_provisional}") for indice, foto in enumerate(fotos)]
         titulo = str(meta["titulo"])
-        anio = str(meta["anio"])
-        alt = str(meta.get("alt") or f"{titulo}, {anio}")
+        anio = str(meta.get("anio") or "").strip()
+        alt = str(meta.get("alt") or (f"{titulo}, {anio}" if anio else titulo))
         url = f"/{seccion['slug']}/{carpeta.name}/"
         imagenes = []
-        for indice, foto in enumerate(fotos):
+        for foto, alt_foto in fotos_con_alt:
             datos = procesar_imagen(
                 foto, SALIDA / "img" / seccion["slug"] / carpeta.name, f"/img/{seccion['slug']}/{carpeta.name}"
             )
-            datos["alt"] = alt if indice == 0 else f"Imagen {indice + 1} de {titulo}"
+            datos["alt"] = alt_foto
             imagenes.append(datos)
         obras.append(
             {
@@ -282,6 +300,7 @@ def cargar_obras(seccion: dict, idiomas: list) -> list:
                 "medidas": str(meta["medidas"]),
                 "orden": meta.get("orden", 999),
                 "textos": textos,
+                "mostrar_texto": meta.get("mostrar_texto", True),
                 "imagenes": imagenes,
                 "principal": imagenes[0],
             }
@@ -342,6 +361,11 @@ def construir() -> None:
 
 def _construir() -> None:
     config = cargar_config()
+    sitio = config["sitio"]
+    email_contacto = str(sitio.get("email_contacto") or "").strip()
+    if email_contacto and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email_contacto):
+        raise ErrorContenido("config.yml: 'email_contacto' no parece una dirección de correo válida.")
+
     if SALIDA.exists():
         shutil.rmtree(SALIDA)
     SALIDA.mkdir()
@@ -354,131 +378,259 @@ def _construir() -> None:
                 print(f"  Aviso: obras/{carpeta.name} no corresponde a ninguna sección de config.yml; se ignora.")
 
     gen = Generador(config)
-    obras_por_seccion = {}
-    for seccion in config["secciones"]:
-        obras_por_seccion[seccion["slug"]] = cargar_obras(seccion, config["idiomas"])
+    obras_por_seccion = {
+        seccion["slug"]: cargar_obras(seccion, config["idiomas"])
+        for seccion in config["secciones"]
+    }
 
-    # Inicio: obra de portada
-    portada = None
-    clave = str(config.get("portada") or "")
+    base = str(sitio.get("url_base", "")).rstrip("/")
+    nombre = sitio["nombre"]
+    persona_id = f"{base}/#persona"
+
+    # Inicio: una obra de la serie en curso, con introducción textual y acceso a contacto.
     todas = [o for lista in obras_por_seccion.values() for o in lista]
-    for obra in todas:
-        if f"{obra['seccion']}/{obra['slug']}" == clave:
-            portada = obra
+    clave = str(config.get("portada") or "")
+    portada = next((o for o in todas if f"{o['seccion']}/{o['slug']}" == clave), None)
     if clave and portada is None:
         print(f"  Aviso: la portada '{clave}' no existe; se usa la primera obra disponible.")
     if portada is None and todas:
         portada = todas[0]
+
+    imagen_portada = f"{base}{portada['principal']['grande']}" if portada else ""
     persona_jsonld = {
-        "@context": "https://schema.org", "@type": "Person",
-        "name": config["sitio"]["nombre"], "url": f"{str(config['sitio'].get('url_base', '')).rstrip('/')}/",
-        "description": config["sitio"].get("descripcion", ""),
-        "address": {"@type": "PostalAddress", "addressLocality": "Oliva", "addressRegion": "Comunitat Valenciana", "addressCountry": "ES"}
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Person",
+                "@id": persona_id,
+                "name": nombre,
+                "url": f"{base}/",
+                "description": sitio.get("descripcion", ""),
+                "jobTitle": "Pintor y arquitecto",
+                "sameAs": [sitio["instagram_url"]] if sitio.get("instagram_url") else [],
+                "knowsAbout": ["Pintura", "Dibujo", "Técnicas mixtas", "Procesos pictóricos", "Trabajo sobre madera y papel"],
+                "homeLocation": {
+                    "@type": "Place",
+                    "name": "Oliva, Valencia, España"
+                }
+            },
+            {
+                "@type": "WebSite",
+                "@id": f"{base}/#website",
+                "url": f"{base}/",
+                "name": nombre,
+                "description": sitio.get("descripcion", ""),
+                "publisher": {"@id": persona_id},
+                "inLanguage": "es-ES"
+            }
+        ]
     }
-    imagen_portada = f"{str(config['sitio'].get('url_base', '')).rstrip('/')}{portada['principal']['grande']}" if portada else ""
-    gen.escribir("/", "inicio.html", titulo_pagina="Javi Valls — Pintura, dibujo y procesos de trabajo",
-                 descripcion=config["sitio"].get("descripcion", ""), actual="", portada=portada,
-                 og_image=imagen_portada, datos_estructurados=persona_jsonld)
+    gen.escribir(
+        "/", "inicio.html",
+        titulo_pagina="Javi Valls | Pintor y arquitecto en Oliva, Valencia",
+        descripcion=sitio.get("descripcion", ""),
+        actual="", portada=portada, og_image=imagen_portada,
+        og_image_alt=(portada["principal"]["alt"] if portada else nombre),
+        datos_estructurados=persona_jsonld
+    )
 
-    # Secciones, statements y obras
+    # Secciones, statement integrado en la página de colección y obras individuales.
+    descripciones_seccion = {
+        "forma-en-disputa": "Pintura sobre madera y papel. En La forma en disputa, Javi Valls explora la aparición, transformación y relación entre formas, capas y materia.",
+        "diario": "Pinturas de Javi Valls nacidas de recuerdos, encuentros y experiencias. Cada obra parte de una imagen o historia que permanece en la memoria.",
+        "laboratorio": "Pruebas y experimentos de Javi Valls con materiales, herramientas, formas y procesos de trabajo."
+    }
     for seccion in config["secciones"]:
-        obras = obras_por_seccion[seccion["slug"]]
-        titulo_seccion = f"{seccion['titulo']} | {config['sitio']['nombre']}"
-        descripciones_seccion = {
-            "forma-en-disputa": "Pinturas sobre papel y madera: experimentación con formas, capas, materiales y procesos de trabajo de Javi Valls.",
-            "diario": "Pinturas de Javi Valls nacidas de experiencias, recuerdos, personas, lugares e imágenes que permanecen en la memoria.",
-            "laboratorio": "Pruebas y experimentos de Javi Valls con materiales, herramientas, formas y procesos de trabajo."
-        }
-        imagen_seccion = (f"{str(config['sitio'].get('url_base', '')).rstrip('/')}{obras[0]['principal']['grande']}"
-                          if obras else "")
-        gen.escribir(f"/{seccion['slug']}/", "seccion.html", titulo_pagina=f"{seccion['titulo']} — Javi Valls",
-                     descripcion=descripciones_seccion.get(seccion["slug"], seccion["titulo"] + " — Javi Valls"),
-                     actual=seccion["slug"], seccion=seccion, obras=obras, og_image=imagen_seccion,
-                     indexable=bool(obras))
+        slug_seccion = seccion["slug"]
+        obras = obras_por_seccion[slug_seccion]
+        visible = seccion.get("visible", True) is not False
+        titulo_seccion = f"{seccion['titulo']} — Javi Valls"
+        descripcion_seccion = descripciones_seccion.get(
+            slug_seccion,
+            f"Obras de {nombre}: {seccion['titulo']}."
+        )
+        imagen_seccion = f"{base}{obras[0]['principal']['grande']}" if obras else ""
+        _, textos_statement = cargar_textos(CONTENIDO / slug_seccion / "statement", config["idiomas"])
+        if not textos_statement:
+            textos_statement = []
 
-        _, textos = cargar_textos(CONTENIDO / seccion["slug"] / "statement", config["idiomas"])
-        if not textos:
-            principal = config["idiomas"][0]
-            textos = [{"codigo": principal["codigo"], "nombre": principal["nombre"],
-                       "html": Markup("<p>Statement pendiente de redactar.</p>")}]
-        descripciones_statement = {
-            "forma-en-disputa": "Javi Valls explica su proceso de trabajo con manchas, gestos, formas y materiales sobre papel y madera.",
-            "diario": "El proceso y las historias detrás de las pinturas reunidas en Diario de viaje, de Javi Valls.",
-            "laboratorio": "Una aproximación a las pruebas, materiales y procesos que Javi Valls explora en su taller."
+        lista_json = {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": seccion["titulo"],
+            "description": descripcion_seccion,
+            "url": f"{base}/{slug_seccion}/",
+            "inLanguage": "es-ES",
+            "mainEntity": {
+                "@type": "ItemList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": i,
+                        "item": {
+                            "@type": "VisualArtwork",
+                            "name": o["titulo"],
+                            "url": f"{base}{o['url']}",
+                            "image": f"{base}{o['principal']['grande']}"
+                        }
+                    }
+                    for i, o in enumerate(obras, 1)
+                ]
+            }
         }
-        gen.escribir(f"/{seccion['slug']}/statement/", "texto.html",
-                     titulo_pagina=f"{seccion['titulo']} — Texto | Javi Valls",
-                     descripcion=descripciones_statement.get(seccion["slug"], f"Texto sobre {seccion['titulo']} de Javi Valls"),
-                     actual=seccion["slug"], encabezado="Texto", migas=seccion, textos=textos,
-                     og_image=imagen_seccion,
-                     indexable=bool(cargar_textos(CONTENIDO / seccion["slug"] / "statement", config["idiomas"])[1]))
+        gen.escribir(
+            f"/{slug_seccion}/", "seccion.html",
+            titulo_pagina=titulo_seccion,
+            descripcion=descripcion_seccion,
+            actual=slug_seccion, seccion=seccion, obras=obras,
+            textos_statement=textos_statement,
+            og_image=imagen_seccion,
+            og_image_alt=(obras[0]["principal"]["alt"] if obras else seccion["titulo"]),
+            datos_estructurados=lista_json if obras else None,
+            indexable=bool(obras) and visible
+        )
+
+        # Se conserva la antigua URL del texto para no romper enlaces guardados,
+        # pero el contenido principal ya vive en la página de la colección.
+        if textos_statement:
+            gen.escribir(
+                f"/{slug_seccion}/statement/", "texto.html",
+                titulo_pagina=f"{seccion['titulo']} — Texto | Javi Valls",
+                descripcion=descripcion_seccion,
+                actual=slug_seccion,
+                encabezado=f"Sobre {seccion['titulo'].lower()}",
+                migas=seccion, textos=textos_statement,
+                og_image=imagen_seccion,
+                canonical_url=f"{base}/{slug_seccion}/",
+                indexable=False
+            )
 
         for posicion, obra in enumerate(obras):
             anterior = obras[posicion - 1] if posicion > 0 else None
             siguiente = obras[posicion + 1] if posicion < len(obras) - 1 else None
-            url_absoluta = f"{str(config['sitio'].get('url_base', '')).rstrip('/')}{obra['url']}"
-            imagen_absoluta = f"{str(config['sitio'].get('url_base', '')).rstrip('/')}{obra['principal']['grande']}"
+            url_absoluta = f"{base}{obra['url']}"
+            imagen_absoluta = f"{base}{obra['principal']['grande']}"
+            referencia_anio = f", {obra['anio']}" if obra["anio"] else ""
+            descripcion_obra = (
+                f"{obra['titulo']}{referencia_anio}. {obra['tecnica']}, {obra['medidas']}. "
+                f"Obra de Javi Valls, pintor y arquitecto en Oliva, Valencia."
+            )
             obra_jsonld = {
-                "@context": "https://schema.org", "@type": "VisualArtwork",
-                "name": obra["titulo"], "creator": {"@type": "Person", "name": config["sitio"]["nombre"]},
-                "dateCreated": obra["anio"], "artMedium": obra["tecnica"],
-                "image": imagen_absoluta, "url": url_absoluta,
-                "description": f"{obra['titulo']}, {obra['anio']}. {obra['tecnica']}, {obra['medidas']}."
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "VisualArtwork",
+                        "@id": f"{url_absoluta}#obra",
+                        "name": obra["titulo"],
+                        "creator": {"@id": persona_id, "name": nombre},
+                        "artform": "Pintura",
+                        "artMedium": obra["tecnica"],
+                        "artworkSurface": "Tablero de contrachapado" if "contrachapado" in obra["tecnica"].lower() else obra["tecnica"],
+                        "image": imagen_absoluta,
+                        "url": url_absoluta,
+                        "description": descripcion_obra,
+                        "inLanguage": "es-ES",
+                        "isPartOf": {
+                            "@type": "CreativeWorkSeries",
+                            "name": seccion["titulo"],
+                            "url": f"{base}/{slug_seccion}/"
+                        }
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{base}/"},
+                            {"@type": "ListItem", "position": 2, "name": seccion["titulo"], "item": f"{base}/{slug_seccion}/"},
+                            {"@type": "ListItem", "position": 3, "name": obra["titulo"], "item": url_absoluta}
+                        ]
+                    }
+                ]
             }
-            gen.escribir(obra["url"], "obra.html",
-                         titulo_pagina=f"{obra['titulo']} ({obra['anio']}) — Javi Valls",
-                         descripcion=f"{obra['titulo']}, {obra['anio']}. {obra['tecnica']}, {obra['medidas']}.",
-                         actual=seccion["slug"], seccion=seccion, obra=obra,
-                         anterior=anterior, siguiente=siguiente, og_image=imagen_absoluta,
-                         og_type="article", datos_estructurados=obra_jsonld)
+            if re.fullmatch(r"\d{4}", obra["anio"]):
+                obra_jsonld["@graph"][0]["dateCreated"] = obra["anio"]
+            gen.escribir(
+                obra["url"], "obra.html",
+                titulo_pagina=f"{obra['titulo']} — Pintura de Javi Valls",
+                descripcion=descripcion_obra,
+                actual=slug_seccion, seccion=seccion, obra=obra,
+                anterior=anterior, siguiente=siguiente,
+                og_image=imagen_absoluta,
+                og_image_alt=obra["principal"]["alt"],
+                og_type="article", datos_estructurados=obra_jsonld,
+                indexable=visible
+            )
 
-    # Páginas sueltas (BIO, contacto)
+    # Bio y contacto.
     fotos_bio = cargar_fotos_bio()
     for pagina in config["paginas"]:
-        _, textos = cargar_textos(CONTENIDO / "paginas" / pagina["slug"], config["idiomas"])
+        slug_pagina = pagina["slug"]
+        _, textos = cargar_textos(CONTENIDO / "paginas" / slug_pagina, config["idiomas"])
         if not textos:
             principal = config["idiomas"][0]
-            textos = [{"codigo": principal["codigo"], "nombre": principal["nombre"],
-                       "html": Markup("<p>Texto pendiente.</p>")}]
-        plantilla = "bio.html" if pagina["slug"] == "bio" else "texto.html"
+            textos = [{
+                "codigo": principal["codigo"],
+                "nombre": principal["nombre"],
+                "html": Markup("<p>Texto pendiente.</p>")
+            }]
+        plantilla = "bio.html" if slug_pagina == "bio" else ("contacto.html" if slug_pagina == "contacto" else "texto.html")
         descripciones_paginas = {
-            "bio": "Javi Valls vive y trabaja en Oliva, Valencia. Conoce su trayectoria, su taller y su relación con los materiales y el trabajo manual.",
-            "contacto": "Información de contacto de Javi Valls."
+            "bio": "Javi Valls es pintor y arquitecto en Oliva, Valencia. Su trabajo reúne pintura, dibujo y construcción de objetos, con interés por la relación entre imagen, materia y proceso.",
+            "contacto": "Contacto de Javi Valls para consultas sobre obra original, disponibilidad, adquisiciones y colaboraciones."
         }
         contenido_pendiente = any("Texto pendiente" in str(bloque["html"]) for bloque in textos)
-        contexto = {"titulo_pagina": f"{pagina['titulo']} — Javi Valls",
-                    "descripcion": descripciones_paginas.get(pagina["slug"], pagina["titulo"] + " — Javi Valls"),
-                    "actual": pagina["slug"], "encabezado": pagina["titulo"],
-                    "migas": None, "textos": textos}
-        if pagina["slug"] == "bio":
+        contexto = {
+            "titulo_pagina": ("Javi Valls — Pinto y arquitecto" if slug_pagina == "bio" else "Contacto — Javi Valls"),
+            "descripcion": descripciones_paginas.get(slug_pagina, f"{pagina['titulo']} — {nombre}"),
+            "actual": slug_pagina,
+            "encabezado": pagina["titulo"],
+            "migas": None,
+            "textos": textos,
+            "email_contacto": email_contacto
+        }
+        if slug_pagina == "bio":
             contexto["fotos"] = fotos_bio
             if fotos_bio:
-                contexto["og_image"] = f"{str(config['sitio'].get('url_base', '')).rstrip('/')}{fotos_bio[0]['grande']}"
-        gen.escribir(f"/{pagina['slug']}/", plantilla, indexable=not contenido_pendiente, **contexto)
+                contexto["og_image"] = f"{base}{fotos_bio[0]['grande']}"
+                contexto["og_image_alt"] = fotos_bio[0]["alt"]
+        indexable = not contenido_pendiente
+        if slug_pagina == "contacto" and not email_contacto:
+            indexable = False
+        gen.escribir(f"/{slug_pagina}/", plantilla, indexable=indexable, **contexto)
 
-    # 404, robots y sitemap
+    # Página 404, reglas de rastreo y sitemap.
     html_404 = gen.entorno.get_template("404.html").render(
-        sitio=config["sitio"], secciones=config["secciones"], paginas=config["paginas"],
-        anio_actual=datetime.date.today().year, titulo_pagina="Página no encontrada — Javi Valls",
-        descripcion="", actual="", canonical_url=f"{str(config['sitio'].get('url_base', '')).rstrip('/')}/404.html",
-        meta_robots="noindex, follow")
+        sitio=sitio,
+        secciones=config["secciones"],
+        paginas=config["paginas"],
+        anio_actual=datetime.date.today().year,
+        titulo_pagina="Página no encontrada — Javi Valls",
+        descripcion="La página que buscas no está disponible. Vuelve al portfolio de Javi Valls.",
+        actual="",
+        canonical_url=f"{base}/404.html",
+        meta_robots="noindex, follow"
+    )
     (SALIDA / "404.html").write_text(html_404, encoding="utf-8")
 
-    sitio = config["sitio"]
     if sitio.get("borrador", True):
         (SALIDA / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     else:
-        base = str(sitio.get("url_base", "")).rstrip("/")
-        (SALIDA / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
-        lineas = ['<?xml version="1.0" encoding="UTF-8"?>',
-                  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+        (SALIDA / "robots.txt").write_text(
+            f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n",
+            encoding="utf-8"
+        )
+        lineas = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        ]
         lineas += [f"  <url><loc>{base}{u}</loc></url>" for u in gen.urls]
         lineas.append("</urlset>")
         (SALIDA / "sitemap.xml").write_text("\n".join(lineas) + "\n", encoding="utf-8")
 
     total_imagenes = sum(len(o["imagenes"]) for o in todas)
-    print(f"Listo: {len(config['secciones'])} secciones, {len(todas)} obras, "
-          f"{total_imagenes} imágenes.")
+    print(
+        f"Listo: {len(config['secciones'])} secciones, {len(todas)} obras, "
+        f"{total_imagenes} imágenes."
+    )
 
 
 def servir(puerto: int = 8000) -> None:

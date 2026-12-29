@@ -1,0 +1,8 @@
+Esta obra está preparada como borrador y no se publicará hasta incorporar sus fotografías.
+
+Cuervo:
+- 01-principal.jpg: fotografía general de la obra.
+- 02-detalle-01.jpg: primera fotografía de detalle.
+- 03-detalle-02.jpg: segunda fotografía de detalle.
+
+Cuando los archivos estén en esta carpeta, cambia visible: false por visible: true en obra.md y vuelve a generar la web.

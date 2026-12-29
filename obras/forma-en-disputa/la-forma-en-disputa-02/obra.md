@@ -4,6 +4,7 @@ anio: "2026"
 tecnica: "Técnica mixta sobre tablero de contrachapado"
 medidas: "27,5 × 40,5 cm"
 orden: 2
-alt: "Tres formas oscuras y alargadas se elevan ante un gran círculo gris, sobre un fondo claro y una base negra."
+alt: "Forma azul oscura, irregular y ramificada, que se expande desde el centro ante un fondo de franjas horizontales claras."
+mostrar_texto: false
 ---
-Una gran forma circular gris ocupa la parte superior de la composición. Debajo, tres formas oscuras y alargadas se elevan sobre una base negra, recortadas contra un fondo claro. El contraste entre las figuras verticales y el círculo concentra la atención en el centro de la pieza.
+Una forma azul oscura, ramificada en múltiples puntas, se expande desde el centro de la composición. Detrás, franjas horizontales en tonos crema y gris claro forman un fondo estratificado. El contraste entre la silueta irregular y el fondo ordenado estructura la imagen.

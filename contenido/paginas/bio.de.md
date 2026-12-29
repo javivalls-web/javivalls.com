@@ -1,5 +1,7 @@
-Ich bin Javi Valls und lebe in Oliva, Valencia. Ich habe Bildende Kunst und Architektur studiert. Ich male, zeichne, bildhauere und entwerfe, und ich hatte nie das Bedürfnis, mich auf eine einzige Disziplin zu beschränken: Ich mache gern Dinge mit den Händen, probiere aus und lerne unterwegs.
+Ich bin Javi Valls und lebe in Oliva, Valencia. Ich habe Bildende Kunst und anschließend Architektur studiert – zwei Bereiche, die mein Verständnis und meinen Zugang zum Gestalten auf unterschiedliche Weise beeinflusst haben. Im Laufe der Jahre habe ich in verschiedenen Bereichen des Designs gearbeitet, vom Grafikdesign bis zur Architektur. Auch wenn mein Weg durch unterschiedliche Disziplinen geführt hat, verbindet sie ein gemeinsamer Faden: das Interesse und die Neugier, Dinge zu gestalten, zu experimentieren und zu verstehen, wie sie entstehen.
 
-Außerdem unterrichte ich in Ausbildungsgängen für Holz und Möbel. Diese Arbeit macht mir Freude und hält mich nah an den Materialien und daran, wie Dinge gemacht werden. In meinem Atelier gibt es Holz, Papier und Werkzeuge.
+Die Malerei hat immer einen zentralen Platz in meinem Leben eingenommen. Daneben zeichne ich, baue Objekte und erkunde andere Medien. Besonders interessiert mich das Verhältnis zwischen Bild und Material sowie die Prozesse, durch die ein Werk Gestalt annimmt: ausprobieren, überlagern, verändern, auslöschen und neu beginnen.
 
-Zeit mit diesen Dingen zu verbringen gibt mir Raum zum Nachdenken, Spielen, Fehler machen und um auf Details zu achten, die mir sonst vielleicht entgehen würden.
+Außerdem unterrichte ich in der beruflichen Bildung im Bereich Holz und Möbel. Diese Arbeit macht mir Freude und ermöglicht mir, weiterhin in engem Kontakt mit Materialien, Werkzeugen und handwerklicher Arbeit zu bleiben. In meinem Atelier führt mich dieselbe Neugier dazu, mit unterschiedlichen Materialien zu experimentieren und neue Wege zu finden, Ideen praktisch umzusetzen.
+
+Ich bewege mich gern zwischen verschiedenen Disziplinen, ohne mich auf eine bestimmte Arbeitsweise festzulegen, und lasse jedem Projekt Raum, seinen eigenen Weg zu finden.

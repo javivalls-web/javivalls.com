@@ -1,15 +1,18 @@
-# Configuración general de la web. Los títulos de sección son provisionales:
-# se pueden cambiar aquí sin tocar nada más (no cambies el "slug" una vez publicada,
-# porque es parte de la dirección web).
+# Configuración general de la web. Puedes cambiar los títulos sin alterar las URL.
+# Evita modificar un "slug" ya publicado, porque forma parte de la dirección web.
 
 sitio:
   nombre: Javi Valls
-  descripcion: Pintura, dibujo y experimentación con materiales sobre papel y madera. Portfolio de Javi Valls, desde Oliva, Valencia.
+  descripcion: Javi Valls es pintor y arquitecto en Oliva, Valencia. Su trabajo se centra en la pintura, el dibujo y la construcción de objetos, con especial atención a la relación entre imagen, materia y procesos pictóricos.
   url_base: https://javivalls.com
   idioma: es
   # Mientras sea true: aviso visible de borrador y la web pide a los buscadores
   # que no la indexen. Pásalo a false solo cuando quieras publicarla de verdad.
   borrador: false
+  # Añade aquí el correo público que quieras recibir consultas. Mientras esté vacío, Contacto seguirá sin indexarse.
+  email_contacto: "javiervallsarenas@gmail.com"
+  instagram_url: "https://www.instagram.com/javivalls_/"
+  instagram_handle: "@javivalls_"
 
 # Idiomas de los textos. El primero es el principal (archivo.md); los demás son
 # traducciones opcionales (archivo.ca.md, archivo.en.md...). Se muestran mediante pestañas, un idioma cada vez.
@@ -26,13 +29,14 @@ idiomas:
 secciones:
   - slug: forma-en-disputa
     titulo: La forma en disputa
-    subtitulo: ""
+    subtitulo: "Pintura sobre madera y papel."
   - slug: diario
     titulo: Diario de viaje
-    subtitulo: ""
+    subtitulo: "Pinturas nacidas de recuerdos, encuentros e imágenes que permanecen."
   - slug: laboratorio
     titulo: Laboratorio
     subtitulo: ""
+    visible: false
 
 paginas:
   - slug: bio
@@ -42,4 +46,4 @@ paginas:
 
 # Obra que aparece en la página de inicio, con el formato  seccion/obra
 # Si se deja vacío, se usa la primera obra que haya.
-portada: diario/tornado
+portada: forma-en-disputa/la-forma-en-disputa-01

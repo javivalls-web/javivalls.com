@@ -1,0 +1,21 @@
+---
+titulo: "El cuervo"
+anio: "2023"
+tecnica: "Óleo sobre tablero de contrachapado"
+medidas: "60,5 × 40 cm"
+orden: 2
+visible: true
+alt: "Cuervo sobre un fondo blanco, con la silueta azulada de una casa de tejado a dos aguas."
+imagenes:
+  - archivo: "01-principal.jpg"
+    alt: "Vista general de la pintura El cuervo: el ave sobre un fondo blanco con la silueta azulada de una casa."
+  - archivo: "02-detalle-01.jpg"
+    alt: "Detalle de la pintura al óleo El cuervo."
+  - archivo: "03-detalle-02.jpg"
+    alt: "Segundo detalle de la pintura al óleo El cuervo."
+---
+Mi fascinación por los cuervos apareció durante mi juventud, cuando, con poco más de veinte años, fui a vivir unos meses a Múnich. Allí eran aves habituales, algo a lo que no estaba acostumbrado en el lugar donde había crecido. Al principio me inspiraban bastante respeto. Su tamaño y su largo pico me imponían cierta distancia y, las primeras veces que me encontraba con ellos, procuraba pasar a su lado sin acercarme demasiado. Aquellos encuentros despertaron mi curiosidad y empecé a interesarme por ellos y a aprender sobre su comportamiento.
+
+Años más tarde, durante otra estancia en Alemania, esta vez en Hamburgo, acabé estableciendo una relación particular con dos de ellos. Los veía a menudo desde mi ventana y, por lo que había aprendido sobre su comportamiento, sabía que muchas parejas de cuervos permanecen juntas y defienden un territorio. Imaginé que aquellos dos serían siempre los mismos. Decidí acercarme poco a poco: primero les lanzaba algo de comida cerca de donde estuvieran y, con el tiempo, empecé a dejarles granos de cereal y frutos secos en el alféizar de mi ventana. Aprendieron que allí podían encontrar comida y llegaron a incorporar esa visita a su rutina. A veces, al volver a casa, los encontraba posados en un árbol cercano, mirando hacia mi ventana.
+
+Con el paso de los días se convirtieron en parte de mi cotidianidad. Aquellos encuentros, aparentemente pequeños, terminaron creando un vínculo especial con el lugar en el que vivía. Durante los meses que pasé en Hamburgo, su presencia hizo que aquella ciudad se sintiera un poco más cercana y que yo me sintiera, de alguna manera, ligado a ella.
