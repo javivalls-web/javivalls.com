@@ -102,7 +102,7 @@ h2 { font-size: clamp(1.55rem, 2.7vw, 2.35rem); }
 .galeria { display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 2.5vw, 2.25rem); margin: 0; padding: 0; list-style: none; }
 .galeria li { flex: 0 1 auto; min-width: 0; max-width: 100%; }
 .galeria a { display: block; width: fit-content; max-width: 100%; text-decoration: none; }
-.marco { display: flex; align-items: flex-start; width: fit-content; max-width: 100%; height: clamp(16rem, 24vw, 22rem); background: transparent; }
+.marco { display: flex; align-items: flex-start; width: fit-content; max-width: 100%; height: clamp(15rem, 21vw, 19rem); background: transparent; }
 .marco img { display: block; width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: left center; }
 .leyenda { display: block; margin-top: .65rem; font: .86rem/1.45 var(--sans); }
 .galeria a:hover .leyenda { color: var(--tinta-suave); }
@@ -111,15 +111,14 @@ h2 { font-size: clamp(1.55rem, 2.7vw, 2.35rem); }
 .statement-seccion h2 { margin-bottom: 1.5rem; }
 
 /* Ficha de obra: datos, imagen principal, descripción y detalles. */
-.obra { display: block; width: 100%; max-width: 56rem; margin-top: 1rem; }
-.obra-imagen-principal { width: 100%; max-width: 56rem; margin-top: 2rem; }
-.obra-imagen-principal a { display: block; width: 100%; max-width: 100%; }
-.obra-imagen-principal img { display: block; width: 100%; max-width: 56rem; height: auto; object-fit: contain; }
+.obra { display: block; max-width: 56rem; margin-top: 1rem; }
+.obra-imagen-principal { margin-top: 2rem; }
+.obra-imagen-principal a { display: block; width: fit-content; max-width: 100%; }
+.obra-imagen-principal img { display: block; width: auto; max-width: min(100%, 56rem); height: auto; max-height: calc(100vh - 7rem); object-fit: contain; }
 .obra-descripcion { max-width: 42rem; margin-top: 2.5rem; }
-/* Cada detalle ocupa aproximadamente el 42 % del ancho de la imagen principal. */
 .obra-detalles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.4rem); width: 84%; max-width: 47rem; margin-top: 3rem; }
-.obra-detalles .obra-imagen-detalle { display: block; width: 100%; min-width: 0; }
-.obra-detalles .obra-imagen-detalle img { display: block; width: 100%; max-width: 100%; height: auto; object-fit: contain; object-position: left top; }
+.obra-detalles a { display: block; width: 100%; min-width: 0; }
+.obra-detalles img { display: block; width: 100%; max-width: 100%; height: auto; max-height: min(45vh, 24rem); object-fit: contain; object-position: left top; }
 .migas { margin: 0 0 .65rem; color: var(--tinta-suave); font: .85rem/1.5 var(--sans); }
 .obra-texto { position: static; }
 .obra-texto h1 { margin-bottom: 1.15rem; font-size: clamp(2.25rem, 3.5vw, 3.65rem); }
@@ -177,9 +176,10 @@ h2 { font-size: clamp(1.55rem, 2.7vw, 2.35rem); }
   .cabecera { align-items: flex-start; flex-direction: column; gap: .9rem; padding-top: 1.25rem; }
   .cabecera ul { gap: .3rem 1rem; }
   main { padding-bottom: 3.5rem; }
-  .galeria { flex-direction: column; align-items: flex-start; gap: 2rem; }
-  .marco { height: clamp(11rem, 34vw, 14rem); }
-  .obra-detalles { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 84%; }
+  .galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.4rem .9rem; }
+  .galeria li, .galeria a, .marco { width: 100%; min-width: 0; }
+  .marco { height: clamp(14rem, 62vw, 18rem); justify-content: center; }
+  .marco img { max-width: 100%; height: 100%; object-fit: contain; object-position: center center; }
   .bio-fotografia img { width: 100%; }
   .multilingue.pestanas-activas .idiomas { gap: .25rem 1rem; overflow-x: auto; flex-wrap: nowrap; }
   .pestana-idioma { flex: 0 0 auto; }
@@ -188,12 +188,3 @@ h2 { font-size: clamp(1.55rem, 2.7vw, 2.35rem); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
-
-
-/* Ajuste definitivo del tamaño de los detalles: cada uno queda por debajo de la mitad de la imagen principal. */
-.obra > .obra-imagen-principal { width: 100%; max-width: 56rem; }
-.obra > .obra-imagen-principal > a { width: 100%; }
-.obra > .obra-imagen-principal img { width: 100%; max-width: 56rem; height: auto; }
-.obra > .obra-detalles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 84%; max-width: 47rem; }
-.obra > .obra-detalles > .obra-imagen-detalle { width: 100%; min-width: 0; }
-.obra > .obra-detalles > .obra-imagen-detalle img { display: block; width: 100%; max-width: 100%; height: auto; }
