@@ -1,10 +1,15 @@
 ---
-titulo: "La forma en disputa n.º 2"
-anio: "2026"
-tecnica: "Técnica mixta sobre tablero de contrachapado"
-medidas: "27,5 × 40,5 cm"
+titulo: La forma en disputa n.º 2
+anio: '2026'
+disciplina: Pintura
+tecnica: Técnica mixta sobre tablero de contrachapado
+medidas: 27,5 × 40,5 cm
 orden: 2
-alt: "Forma azul oscura, irregular y ramificada, que se expande desde el centro ante un fondo de franjas horizontales claras."
 mostrar_texto: false
+titulo_seo: La forma en disputa n.º 2 — Técnica mixta | Javi Valls
+descripcion_seo: Tres siluetas negras se alzan ante un círculo gris en La forma en disputa n.º 2, de Javi Valls. Técnica mixta sobre contrachapado, 2026.
+nombre_imagen: la-forma-en-disputa-02
+conservar_jpg: true
+alt: Tres formas oscuras y alargadas se elevan desde una base negra ante un gran volumen circular gris, sobre un fondo claro.
 ---
-Una forma azul oscura, ramificada en múltiples puntas, se expande desde el centro de la composición. Detrás, franjas horizontales en tonos crema y gris claro forman un fondo estratificado. El contraste entre la silueta irregular y el fondo ordenado estructura la imagen.
+Una gran forma circular gris ocupa la parte superior de la composición. Debajo, tres formas oscuras y alargadas se elevan sobre una base negra, recortadas contra un fondo claro. El contraste entre las figuras verticales y el círculo concentra la atención en el centro de la pieza.

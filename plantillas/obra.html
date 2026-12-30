@@ -11,7 +11,7 @@
   {% if obra.imagenes %}
   {% set principal = obra.imagenes[0] %}
   <div class="obra-imagen-principal">
-    <a href="{{ principal.grande }}">{{ imagen(principal, "(min-width: 60rem) 56rem, 100vw", "eager") }}</a>
+    <a href="{{ principal.grande }}">{{ imagen(principal, principal.tam_obra, "eager") }}</a>
   </div>
   {% endif %}
 
@@ -22,9 +22,9 @@
   {% endif %}
 
   {% if obra.imagenes|length > 1 %}
-  <div class="obra-detalles" aria-label="Detalles de la obra">
+  <div role="group" class="obra-detalles" aria-label="Detalles de la obra">
     {% for img in obra.imagenes[1:] %}
-    <a class="obra-imagen-detalle" href="{{ img.grande }}">{{ imagen(img, "(min-width: 60rem) 23.5rem, 42vw", "lazy") }}</a>
+    <a class="obra-imagen-detalle" href="{{ img.grande }}">{{ imagen(img, "auto, min(37.8vw, 23rem)", "lazy") }}</a>
     {% endfor %}
   </div>
   {% endif %}

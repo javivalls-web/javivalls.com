@@ -1,1 +1,1 @@
-A large grey circular form occupies the upper part of the composition. Below it, three elongated dark forms rise from a black base, set against a light background. The contrast between the vertical figures and the circle draws attention to the centre of the work.
+A dark blue form, branching into multiple points, expands from the centre of the composition. Behind it, horizontal bands in cream and light grey create a layered background. The contrast between the irregular silhouette and the ordered background structures the image.

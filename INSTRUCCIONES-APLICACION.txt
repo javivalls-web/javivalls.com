@@ -1,20 +1,35 @@
-APLICACIÓN Y PUBLICACIÓN DE ESTA VERSIÓN
+JAVIVALLS.COM  /  APLICAR LA REVISIÓN SEO
 
-Esta entrega contiene la revisión actual de javivalls.com, la nueva descripción de «Diario de viaje» en cuatro idiomas y las fichas de «El cuervo» (2023) y «El gorrión» (2025), también traducidas a los cuatro idiomas.
+1. Descomprime fuera de tu repositorio. Entra en javivalls.com, junto a build.py.
+   Para revisar el sitio ya generado ejecuta desde esa carpeta
+   py -m http.server 8000 --bind 127.0.0.1 --directory site
+   Visita http://localhost:8000/ y detén el servidor con Ctrl+C.
 
-PARA PUBLICAR LAS DOS OBRAS NUEVAS:
-1. Copia las fotografías originales en las carpetas indicadas en INSTRUCCIONES-FOTOGRAFIAS-DIARIO.txt.
-2. En cada archivo obra.md, cambia visible: false por visible: true.
-3. Revisa los textos alternativos de las dos fotografías de detalle del cuervo cuando veas qué aparece en cada una.
-4. Abre una terminal en la carpeta principal del proyecto y ejecuta: py build.py --servir
-5. Comprueba las obras en http://localhost:8000, tanto en ordenador como en móvil.
-6. Detén el servidor con Ctrl+C y ejecuta: py build.py
-7. Sube los cambios del proyecto a la rama main de GitHub. GitHub Actions generará y publicará el contenido de site/.
+2. En GitHub Desktop abre el repositorio existente y comprueba su ubicación.
+   Guarda los cambios pendientes en un commit o copia de seguridad. Si tienes
+   cambios posteriores al ZIP original, compara sus archivos antes de copiar.
+   Copia el CONTENIDO de la carpeta extraída sobre la raíz de tu repositorio.
+   Incluye .github/workflows/publicar.yml y verificar_seo.py. Conserva tu .git.
+   No anides una segunda carpeta javivalls.com ni subas el ZIP al repositorio.
+   Los avisos FOTOGRAFIAS-PENDIENTES.txt que queden de versiones anteriores
+   en Cuervo y Gorrión están desactualizados. Puedes retirarlos si siguen allí.
 
-La ficha del cuervo está preparada para tres fotografías (una vista general y dos detalles); la del gorrión, para una fotografía o escaneo completo.
+3. Desde el repositorio, instala las dependencias si es necesario y genera.
+   py -m pip install -r requirements.txt
+   py build.py --servir
+   Revisa http://localhost:8000/ y detén con Ctrl+C. Ejecuta
+   py verificar_seo.py --publicar
+   Si falla la generación, no valides una carpeta site antigua. Corrige el
+   error y vuelve a generar. La versión entregada da 16 HTML, 11 URL y 8 fotos
+   en el mapa. El número de recursos depende de los códecs disponibles.
 
-IMPORTANTE:
-- Conserva la carpeta oculta .git del repositorio local.
-- No copies las fotos directamente a site/: añádelas a las carpetas de origen bajo obras/diario/.
-- No publiques las fichas sin incorporar antes las fotografías y activar visible: true.
-- El email de contacto actual es javiervallsarenas@gmail.com; cámbialo en config.yml si decides usar una dirección del dominio.
+4. Revisa las diferencias, especialmente las fotos, la ficha de Gorrión,
+   el lema de portada, el correo de Contacto y las obras 2 y 3. Si son
+   correctas, haz commit en main y después Push origin. En Actions comprueba
+   que construir y publicar terminan en verde. Pages debe usar GitHub Actions.
+   Si falla, revisa el primer paso rojo antes de repetir la publicación.
+
+5. Abre https://javivalls.com/sitemap.xml y busca image:image. Comprueba en
+   móvil las dos series, las tres fotos de Cuervo y el acceso a Contacto.
+   Si necesitas deshacer la publicación, revierte el commit de esta entrega
+   en GitHub Desktop, confirma la reversión y haz Push origin.

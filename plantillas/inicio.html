@@ -3,14 +3,16 @@
 {% block contenido %}
 <div class="inicio">
   <section class="inicio-presentacion" aria-labelledby="titulo-inicio">
-    <p class="sobrelinea">Pinto y arquitecto · Oliva, Valencia</p>
-    <h1 id="titulo-inicio">Javi Valls</h1>
+    <p class="sobrelinea">{{ sitio.presentacion }}</p>
+    <h1 id="titulo-inicio">{{ sitio.nombre }}</h1>
     <p class="inicio-descripcion">Mi trabajo se mueve entre la pintura, el dibujo y la construcción de objetos. Me interesa la relación entre imagen y materia, y cómo las formas aparecen, se transforman y encuentran su lugar durante el proceso.</p>
-    <p class="inicio-enlaces"><a class="enlace-destacado" href="/forma-en-disputa/">Explorar <em>La forma en disputa</em></a></p>
+    {% for s in secciones if portada and s.slug == portada.seccion %}
+    <p class="inicio-enlaces"><a class="enlace-destacado" href="/{{ s.slug }}/">Explorar <em>{{ s.titulo }}</em></a></p>
+    {% endfor %}
   </section>
   {% if portada %}
   <figure class="portada">
-    <a href="{{ portada.url }}">{{ imagen(portada.principal, "(min-width: 60rem) 55vw, 100vw", "eager") }}</a>
+    <a href="{{ portada.url }}">{{ imagen(portada.principal, portada.principal.tam_portada, "eager") }}</a>
     <figcaption>
       <a href="{{ portada.url }}">{{ portada.titulo }}</a>{% if portada.anio %}, {{ portada.anio }}{% endif %}
     </figcaption>

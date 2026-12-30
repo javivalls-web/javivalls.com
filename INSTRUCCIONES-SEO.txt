@@ -1,12 +1,17 @@
-APLICACIÓN DE LA ACTUALIZACIÓN DE JAVIVALLS.COM
+JAVIVALLS.COM  /  SEGUIMIENTO
 
-1. Haz una copia de seguridad de tu carpeta actual.
-2. Extrae este ZIP dentro de la carpeta local javivalls.com y acepta sobrescribir los archivos.
-3. NO sustituyas ni elimines la carpeta oculta .git: el ZIP de entrega no la incluye.
-4. Abre CMD dentro de javivalls.com y ejecuta: py -m pip install -r requirements.txt
-5. Revisa en config.yml el valor sitio.email_contacto. Añade la dirección pública de contacto antes de publicar. Si está vacío, la página Contacto muestra un aviso y no se incluye en el índice ni en el sitemap.
-6. Ejecuta py build.py --servir y revisa el sitio localmente en http://localhost:8000.
-7. Si todo está correcto, ejecuta py build.py, revisa los cambios y publícalos desde GitHub Desktop mediante Commit y Push origin.
-8. GitHub Actions volverá a generar la carpeta site/ y publicará el sitio.
+Antes de publicar, guarda en Search Console los últimos 28 días de Web e
+Imágenes por separado, si hay datos. Anota la fecha del despliegue.
 
-No edites manualmente los archivos de site/: se generan a partir de config.yml, contenido/, obras/, plantillas/ y estatico/.
+En la propiedad del dominio, comprueba que https://javivalls.com/sitemap.xml
+está enviado y que puede leerse. Revisa mediante Inspección de URL la portada,
+ambas series y las seis obras. Contrasta el último rastreo, la canónica que
+eligió Google y la que indica la página. Usa la prueba publicada si difieren.
+
+Tras 28 días, compara clics, impresiones, consultas con y sin tu nombre y
+páginas de entrada para cada tipo de búsqueda. Si hay poco volumen, amplía el
+periodo. Registra aparte las consultas profesionales que mencionen una obra.
+Una consulta por correo no queda registrada en Search Console.
+
+Para crear fichas, traducir, cambiar títulos, añadir fotografías o revisar la
+salida antes de subir, consulta README.md e INSTRUCCIONES-APLICACION.txt.

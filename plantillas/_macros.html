@@ -1,5 +1,7 @@
-{% macro imagen(img, sizes, cargar="lazy") -%}
-<img src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="{{ sizes }}" width="{{ img.ancho }}" height="{{ img.alto }}" alt="{{ img.alt }}" loading="{{ cargar }}" decoding="async"{% if cargar == "eager" %} fetchpriority="high"{% endif %}>
+{% macro imagen(img, sizes, cargar="lazy", prioridad=true) -%}
+{% if img.webp %}<picture><source type="image/webp" srcset="{{ img.webp }}" sizes="{{ sizes }}">{% endif %}
+<img src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="{{ sizes }}" width="{{ img.ancho }}" height="{{ img.alto }}" alt="{{ img.alt }}" loading="{{ cargar }}" decoding="async"{% if cargar == "eager" and prioridad %} fetchpriority="high"{% endif %}>
+{% if img.webp %}</picture>{% endif %}
 {%- endmacro %}
 
 {% macro ficha(obra) -%}
@@ -21,7 +23,8 @@
   {% endif %}
   {% for t in textos %}
   {% if textos|length > 1 %}
-  <section class="idioma" id="panel-{{ loop.index }}" role="tabpanel" aria-labelledby="tab-{{ loop.index }}" lang="{{ t.codigo }}"{% if not loop.first %} hidden{% endif %}>
+  <section class="idioma" id="panel-{{ loop.index }}" role="tabpanel" aria-labelledby="tab-{{ loop.index }}" lang="{{ t.codigo }}" tabindex="0">
+    <p class="rotulo-idioma"><strong>{{ t.nombre }}</strong></p>
   {% else %}
   <section class="idioma" lang="{{ t.codigo }}">
   {% endif %}

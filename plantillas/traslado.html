@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="{{ sitio.idioma }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ encabezado }} — Texto | {{ sitio.nombre }}</title>
+  <meta name="description" content="{{ descripcion }}">
+  {% if 'noindex' in meta_robots %}<meta name="robots" content="noindex, follow">{% endif %}
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta http-equiv="refresh" content="0; url={{ destino }}">
+</head>
+<body><main><h1>{{ encabezado }}</h1><a href="{{ destino }}">Leer el texto de la serie</a></main></body>
+</html>

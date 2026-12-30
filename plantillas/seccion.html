@@ -9,8 +9,8 @@
 <ul class="galeria">
   {% for obra in obras %}
   <li>
-    <a href="{{ obra.url }}">
-      <span class="marco">{{ imagen(obra.principal, "(min-width: 60rem) 28vw, (min-width: 36rem) 45vw, 90vw") }}</span>
+    <a href="{{ obra.url }}" aria-label="{{ obra.titulo }} · {{ obra.tecnica }}">
+      <span class="marco">{{ imagen(obra.principal, obra.principal.tam_galeria, "eager" if loop.index <= 3 else "lazy", loop.first) }}</span>
     </a>
   </li>
   {% endfor %}
@@ -19,8 +19,8 @@
 <p class="vacio">Todavía no hay obras publicadas en esta sección.</p>
 {% endif %}
 {% if textos_statement %}
-<section class="statement-seccion" aria-labelledby="titulo-statement">
-  <h2 id="titulo-statement">Sobre {{ seccion.titulo|lower }}</h2>
+<section id="texto-serie" class="statement-seccion" aria-labelledby="titulo-statement">
+  <h2 id="titulo-statement">Sobre {{ seccion.titulo }}</h2>
   <div class="texto">{{ textos_multilingues(textos_statement) }}</div>
 </section>
 {% endif %}

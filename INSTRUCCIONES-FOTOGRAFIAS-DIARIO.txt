@@ -1,47 +1,10 @@
-PUBLICAR LAS DOS OBRAS NUEVAS DE «DIARIO DE VIAJE»
+Las fotos de Cuervo y Gorrión ya están incluidas. Los cuatro archivos se
+encuentran en las carpetas de cada obra dentro de obras/diario/.
 
-Las fichas y sus textos en español, valenciano, inglés y alemán ya están preparados.
-Permanecen ocultas en la web hasta que añadas las fotografías. Los años ya están incorporados.
+el-cuervo       01-principal.jpg, 02-detalle-01.jpg y 03-detalle-02.jpg
+el-gorrion      01-principal.jpg
 
-1. EL CUERVO (2023)
-Carpeta: obras/diario/el-cuervo/
-Copia aquí estos tres archivos con estos nombres exactos:
-  01-principal.jpg      Fotografía general del cuadro.
-  02-detalle-01.jpg     Primera fotografía de detalle.
-  03-detalle-02.jpg     Segunda fotografía de detalle.
-
-Datos de la ficha:
-  Técnica: Óleo sobre tablero de contrachapado.
-  Medidas: 60,5 × 40 cm.
-  Año: 2023.
-
-2. EL GORRIÓN (2025)
-Carpeta: obras/diario/el-gorrion/
-Copia aquí este archivo con este nombre exacto:
-  01-principal.jpg      Fotografía o escaneo del dibujo completo.
-
-Datos de la ficha:
-  Técnica: Grafito sobre papel.
-  Medidas: A5 (14,8 × 21 cm).
-  Año: 2025.
-
-3. ACTIVAR LAS FICHAS
-Cuando hayas copiado las fotografías:
-- Abre obras/diario/el-cuervo/obra.md y cambia visible: false por visible: true.
-- Abre obras/diario/el-gorrion/obra.md y cambia visible: false por visible: true.
-
-No cambies los nombres de las imágenes salvo que también actualices la lista «imagenes» del correspondiente obra.md.
-Los textos alternativos de las dos fotos de detalle del cuervo son provisionales y genéricos porque no he visto esas fotografías. Cuando las añadas, revisa y personaliza sus campos alt en la cabecera YAML de obra.md para describir qué muestra cada detalle.
-
-4. PREVISUALIZAR Y PUBLICAR
-Abre una terminal en la carpeta principal del proyecto (donde está build.py) y ejecuta:
-  py build.py --servir
-
-Abre http://localhost:8000 y comprueba la sección Diario de viaje, las dos obras y la visualización móvil. Detén el servidor con Ctrl+C.
-
-Si todo está correcto, ejecuta:
-  py build.py
-
-Después sube los cambios a la rama main de GitHub. La acción automática de GitHub regenerará y publicará site/.
-
-IMPORTANTE: no subas las fotografías solo a site/. Deben estar en las carpetas de origen indicadas, porque build.py genera las versiones optimizadas dentro de site/.
+Mantén sus nombres exactos. La lista imagenes de cada obra.md fija el orden
+y permite indicar un texto alternativo por detalle. Si cambias una foto,
+revisa también los textos alternativos y la descripción SEO. Para añadir una
+obra nueva, sigue el ejemplo de README.md.

@@ -1,98 +1,70 @@
-# javivalls.com — pintura y arquitectura
+# javivalls.com
 
-La web se genera desde archivos fuente mediante Python. Los textos se editan en `contenido/` y los datos de las obras en `obras/`; `build.py` crea el sitio estático dentro de `site/`.
+Sitio estático de Javi Valls. Las fuentes se editan una vez y el generador vuelve a crear `site/` en cada publicación. La copia de `site/` incluida permite revisar esta entrega sin procesar de nuevo las fotografías.
 
-## Requisitos y ejecución
+## Primera revisión en Windows
 
-Necesitas Python 3.10 o superior. Instala las dependencias con:
+Descomprime el paquete fuera de tu repositorio. Abre una terminal en la carpeta que contiene `build.py`. Para revisar la entrega ya generada, ejecuta `py -m http.server 8000 --bind 127.0.0.1 --directory site`. Abre [localhost](http://localhost:8000/) y detén el servidor con Ctrl+C. Las rutas parten de la raíz del dominio y requieren un servidor local.
 
-```bash
+## Regenerar y validar
+
+Usa Python 3.10 o superior. En macOS o Linux, sustituye `py` por `python3` y usa un entorno virtual. Instala las dependencias la primera vez o si han cambiado.
+
+```shell
 py -m pip install -r requirements.txt
-```
-
-Para generar el sitio:
-
-```bash
-py build.py
-```
-
-Para generar y abrir una vista local en `http://localhost:8000`:
-
-```bash
 py build.py --servir
 ```
 
-Detén el servidor con `Ctrl+C`. Los cambios se editan en los archivos fuente, no directamente en `site/`, porque esa carpeta se regenera.
+Revisa [localhost](http://localhost:8000/) y detén el servidor con Ctrl+C. Para comprobar los archivos recién creados ejecuta el siguiente comando.
 
-## Antes de publicar
-
-1. En `config.yml`, revisa `sitio.email_contacto` y `sitio.instagram_url`. El correo configurado actualmente es una dirección personal de Gmail; puedes sustituirlo por una dirección del dominio cuando la tengas.
-2. Comprueba los textos, traducciones, fotografías y fichas de obra.
-3. Ejecuta `py build.py --servir` y revisa la web en ordenador y móvil.
-4. Ejecuta `py build.py` y comprueba los cambios en `site/`.
-5. Publica los archivos fuente en la rama `main`. GitHub Actions volverá a generar y publicar `site/`.
-
-No sustituyas ni elimines la carpeta oculta `.git` al copiar estos archivos sobre tu repositorio existente.
-
-En las obras de «La forma en disputa» se puede omitir el texto descriptivo con `mostrar_texto: false`; la ficha conserva título, año, técnica y medidas.
-
-## Añadir una obra
-
-Crea una carpeta dentro de `obras/<sección>/`, con un nombre en minúsculas, números y guiones. Añade `obra.md` y al menos una imagen:
-
-```text
-obras/forma-en-disputa/nueva-obra/
-  obra.md
-  01.jpg
-  02.jpg  (opcional: detalle u otra vista)
+```shell
+py verificar_seo.py --publicar
 ```
 
-Ejemplo de `obra.md`:
+También puedes generar sin abrir un servidor mediante `py build.py`. El verificador comprueba archivos locales y nunca consulta Google. Una línea que empiece por ERROR requiere una corrección. AVISO pide revisión y permite continuar. Repite la generación después de cada cambio. La primera generación puede tardar por la conversión de imágenes.
+
+## Dónde se edita cada cosa
+
+- `config.yml` contiene la dirección pública, el correo, Instagram, la portada, el menú y los textos SEO generales. `presentacion` es el lema visible. `profesion` es la denominación en los datos de autor.
+- `contenido/<serie>/statement.md` contiene el texto de la serie. Las páginas de Bio y Contacto están en `contenido/paginas/`. Para las traducciones utiliza los sufijos `.ca.md`, `.en.md` y `.de.md`. El selector cambia el texto dentro de la misma página.
+- `contenido/paginas/bio-fotos.yml` ordena las fotografías personales. Marca solo una con `portada: true` para compartir Bio. Sin JavaScript se ve la primera.
+- `obras/<serie>/<obra>/obra.md` contiene la ficha y el relato. La carpeta de la obra fija la URL. Conserva los nombres de las carpetas y fotografías ya publicadas.
+- `plantillas/` define el HTML y `estatico/` contiene CSS, JS y favicon. La versión de CSS y JS cambia con su contenido. Si modificas el tamaño de las imágenes en CSS, comprueba los atributos `sizes` del generador y las plantillas.
+
+## Añadir una pieza
+
+Crea una carpeta nueva, por ejemplo `obras/diario/nueva-obra/`. Usa minúsculas sin acentos y guiones. Los nombres de archivo, incluidas las mayúsculas de la extensión, deben coincidir con las fotos guardadas en la carpeta. Escribe el siguiente bloque en `obra.md` y sustituye los valores de ejemplo.
 
 ```yaml
 ---
 titulo: "Título de la obra"
-anio: "2027"
-tecnica: "Óleo sobre tablero de contrachapado"
-medidas: "27,5 × 40,5 cm"
+anio: "2026"
+disciplina: Pintura
+tecnica: Óleo sobre madera
+medidas: 60 × 40 cm
 orden: 4
-alt: "Descripción visual breve y precisa de la imagen."
+visible: false
+mostrar_texto: true
+nombre_imagen: nueva-obra-oleo
+titulo_seo: "Título de la obra — Óleo sobre madera | Javi Valls"
+descripcion_seo: "Escribe una frase propia con datos de la pieza y su contexto."
+alt: "Describe brevemente lo que se aprecia en la imagen principal."
+imagenes:
+  - archivo: 01-principal.jpg
+  - archivo: 02-detalle-01.jpg
+    alt: "Indica qué se aprecia en este detalle."
 ---
-Texto de la obra, en párrafos separados por una línea en blanco.
+Aquí empieza el relato si la pieza lo necesita.
 ```
 
-Son obligatorios `titulo`, `tecnica` y `medidas`; `anio` es opcional. `orden` determina el orden de aparición. `visible: false` permite preparar una obra sin publicarla. Las imágenes se convierten a JPEG optimizado en varios tamaños y se eliminan sus metadatos.
+Elimina las dos líneas del detalle si solo hay una foto. La primera imagen es la principal. Las demás se colocan al final en el orden declarado. Si omites la lista completa, el generador usa las imágenes de la carpeta por orden alfabético. Retira imágenes de pruebas para evitar que se publiquen por error. Añade traducciones del relato en `obra.ca.md`, `obra.en.md` y `obra.de.md`.
 
-## Textos y traducciones
+- Cambia `visible` a `true` para verla en local y publicarla. Usa `mostrar_texto: false` si la obra solo lleva ficha técnica e imágenes.
+- Si faltan `titulo_seo` o `descripcion_seo`, se genera una versión basada en la ficha. Para un dibujo usa `disciplina: Dibujo`. Si la técnica no sigue la fórmula «medio sobre soporte», define también `medio` y `soporte` por separado.
+- Las seis obras iniciales llevan `conservar_jpg: true` para mantener los enlaces existentes. Omite este campo en creaciones nuevas. Mantén estable `nombre_imagen` una vez publicado.
+- `borrador: true` está reservado a pruebas locales. En ese caso usa `py verificar_seo.py` sin `--publicar`. Las secciones con `visible: false` no aportan fotos ni obras. Con `mantener_rutas: true` solo se conserva un aviso en sus dos antiguas direcciones. Si el repositorio es público, cualquier fuente subida puede seguir siendo legible allí.
+- Un código de imagen de menor tamaño no equivale a mejor calidad. Verifica los tonos y las texturas en un dispositivo real al añadir obras.
 
-Los textos principales están en español. Las traducciones opcionales se nombran con el código del idioma:
+## Publicación
 
-- `archivo.md`: español.
-- `archivo.ca.md`: valenciano.
-- `archivo.en.md`: inglés.
-- `archivo.de.md`: alemán.
-
-Las traducciones se muestran como pestañas dentro de la misma URL. Por tanto, el buscador indexa una URL canónica en español; no son páginas independientes por idioma y no se generan `hreflang`.
-
-## Secciones
-
-Las secciones se configuran en `config.yml`. Una sección con `visible: false` no aparece en la navegación y sus páginas no se incluyen en el índice del buscador. Se ha dejado Laboratorio en ese estado hasta que tenga obra suficiente para formar una sección con contenido.
-
-El texto de cada proyecto se guarda en `contenido/<sección>/statement.md` y aparece integrado al final de su página de colección. Las antiguas direcciones `/statement/` se conservan para no romper enlaces, pero se marcan `noindex` y usan como canónica la página de colección.
-
-## Fotografías de BIO
-
-Las imágenes originales y sus descripciones están en `contenido/paginas/bio-fotos/` y `contenido/paginas/bio-fotos.yml`. Cada visita elige una fotografía distinta de la última mostrada en la misma pestaña; no cambia mientras se lee la página. Comprueba siempre que los textos `alt` describen la foto correcta.
-
-## SEO y límites
-
-El generador incorpora títulos y descripciones por página, URL canónica, etiquetas Open Graph y Twitter, datos estructurados de persona, colección y obra, sitemap, `robots.txt`, imágenes adaptables y carga prioritaria de la imagen principal.
-
-Esto mejora la comprensión y rastreabilidad del sitio, pero no garantiza posiciones concretas en Google. El posicionamiento también depende de la calidad y singularidad del contenido, la reputación externa, enlaces relevantes, la demanda y la competencia. Para medir resultados, conecta el dominio a Google Search Console y revisa la indexación y las consultas reales después de publicar.
-
-No se han añadido analítica, píxeles publicitarios ni cookies de seguimiento.
-
-
-## Obras preparadas de «Diario de viaje»
-
-Se han creado las fichas de «El cuervo» (2023) y «El gorrión» (2025), con textos en español, valenciano, inglés y alemán. Permanecen con `visible: false` hasta que se añadan sus fotografías. Consulta `INSTRUCCIONES-FOTOGRAFIAS-DIARIO.txt` para conocer las carpetas, los nombres de archivo y los pasos para activar y publicar las fichas. El cuervo admite una fotografía principal y dos detalles; el gorrión, una fotografía o escaneo completo.
+Consulta INSTRUCCIONES-APLICACION.txt. La acción de GitHub se ejecuta en main o manualmente, genera, verifica y sube únicamente el directorio site. Mantén los originales fuera del área pública de Pages. No compartas el ZIP del proyecto como descarga pública.

@@ -33,36 +33,5 @@
     contenedor.classList.add("pestanas-activas");
   }
 
-  function iniciarFotoBio(figura) {
-    let fotos;
-    try { fotos = JSON.parse(figura.dataset.fotos || "[]"); }
-    catch (_) { return; }
-    if (!Array.isArray(fotos) || fotos.length < 2) return;
-
-    const imagen = figura.querySelector("img");
-    const pie = figura.querySelector("figcaption");
-    if (!imagen) return;
-
-    const clave = "javivalls-bio-foto-anterior";
-    let anterior = null;
-    try { anterior = sessionStorage.getItem(clave); } catch (_) { /* almacenamiento opcional */ }
-    const candidatas = fotos.filter(foto => String(foto.id) !== anterior);
-    const seleccion = candidatas[Math.floor(Math.random() * candidatas.length)] || fotos[0];
-
-    imagen.src = seleccion.src;
-    if (seleccion.srcset) imagen.srcset = seleccion.srcset;
-    imagen.alt = seleccion.alt || "";
-    imagen.width = seleccion.ancho;
-    imagen.height = seleccion.alto;
-    if (pie) {
-      pie.textContent = seleccion.pie || "";
-      pie.hidden = !seleccion.pie;
-    }
-    try { sessionStorage.setItem(clave, String(seleccion.id)); } catch (_) { /* almacenamiento opcional */ }
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll("[data-multilingue]").forEach(iniciarPestanas);
-    document.querySelectorAll("[data-bio-foto]").forEach(iniciarFotoBio);
-  });
+  document.querySelectorAll("[data-multilingue]").forEach(iniciarPestanas);
 })();

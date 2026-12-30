@@ -1,20 +1,38 @@
 {% extends "base.html" %}
-{% from "_macros.html" import textos_multilingues %}
+{% from "_macros.html" import textos_multilingues, imagen %}
+{% macro foto(f) %}
+  {{ imagen(f, "(max-width: 60rem) min(90vw, 46rem), min(44.1vw, 44.1rem)", "eager") }}
+  {% if f.pie %}<figcaption>{{ f.pie }}</figcaption>{% endif %}
+{% endmacro %}
 {% block contenido %}
 <article class="pagina-bio">
-  <header class="bio-cabecera">
-    <h1>{{ encabezado }}</h1>
-  </header>
+  <header class="bio-cabecera"><h1>{{ encabezado }}</h1></header>
   <div class="bio-composicion">
-    <figure class="bio-fotografia" data-bio-foto data-fotos='{{ fotos|tojson|forceescape }}'>
-      {% if fotos %}
-      <img src="{{ fotos[0].src }}" srcset="{{ fotos[0].srcset }}" sizes="(min-width: 60rem) 43vw, 100vw" width="{{ fotos[0].ancho }}" height="{{ fotos[0].alto }}" alt="{{ fotos[0].alt }}" loading="eager" decoding="async">
-      <figcaption{% if not fotos[0].pie %} hidden{% endif %}>{{ fotos[0].pie }}</figcaption>
+    {% if fotos %}
+    <figure class="bio-fotografia">
+      {% if fotos|length > 1 %}
+        {# El contenido de un template no inicia descargas hasta insertarse. #}
+        {% for f in fotos %}<template data-foto="{{ f.id }}">{{ foto(f) }}</template>{% endfor %}
+        <noscript>{{ foto(fotos[0]) }}</noscript>
+        <script>
+          (() => {
+            const figura = document.currentScript.parentElement;
+            const fotos = [...figura.querySelectorAll('template[data-foto]')];
+            const clave = "javivalls-bio-foto-anterior";
+            let anterior;
+            try { anterior = sessionStorage.getItem(clave); } catch {}
+            const otras = fotos.filter(f => f.dataset.foto !== anterior);
+            const elegida = otras[Math.floor(Math.random() * otras.length)] || fotos[0];
+            figura.append(document.importNode(elegida.content, true));
+            try { sessionStorage.setItem(clave, elegida.dataset.foto); } catch {}
+          })();
+        </script>
+      {% else %}
+        {{ foto(fotos[0]) }}
       {% endif %}
     </figure>
-    <div class="bio-texto texto">
-      {{ textos_multilingues(textos) }}
-    </div>
+    {% endif %}
+    <div class="bio-texto texto">{{ textos_multilingues(textos) }}</div>
   </div>
 </article>
 {% endblock %}

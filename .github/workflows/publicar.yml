@@ -1,4 +1,3 @@
-
 name: Publicar web
 
 on:
@@ -27,10 +26,13 @@ jobs:
           python-version: "3.x"
 
       - name: Instalar dependencias
-        run: pip install -r requirements.txt
+        run: python -m pip install -r requirements.txt
 
       - name: Generar web
         run: python build.py
+
+      - name: Comprobar enlaces, imágenes e indexación
+        run: python verificar_seo.py --publicar
 
       - name: Subir web para publicación
         uses: actions/upload-pages-artifact@v5

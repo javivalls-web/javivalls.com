@@ -1,13 +1,14 @@
 # Fotografías personales para BIO. Los pies de foto son opcionales.
 - archivo: bio-01.jpeg
-  alt: Javi camina junto a un perro por un sendero de montaña.
+  alt: Javi Valls camina con otra persona y un perro por un sendero de montaña.
   pie: ""
 - archivo: bio-02.jpeg
-  alt: Javi y un perro en una playa, con el mar al fondo.
+  alt: Javi Valls y un perro en una playa, con el mar al fondo.
   pie: ""
 - archivo: bio-03.jpeg
-  alt: Javi en la playa, vestido con camisa clara y gorra.
+  portada: true
+  alt: Javi Valls en la playa con una camisa de rayas y gorra.
   pie: ""
 - archivo: bio-04.jpeg
-  alt: Javi sentado a una mesa frente a un ordenador portátil.
+  alt: Javi Valls con una taza y una tableta en la mesa, junto a un gato.
   pie: ""

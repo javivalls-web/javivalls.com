@@ -17,18 +17,22 @@
 <meta property="og:description" content="{{ descripcion }}">
 <meta property="og:url" content="{{ canonical_url }}">
 {% if og_image %}<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="{{ foto_social.ancho_grande }}">
+<meta property="og:image:height" content="{{ foto_social.alto_grande }}">
 <meta property="og:image:alt" content="{{ og_image_alt|default(titulo_pagina) }}">{% endif %}
 <meta name="twitter:card" content="{{ 'summary_large_image' if og_image else 'summary' }}">
 <meta name="twitter:title" content="{{ titulo_pagina }}">
 <meta name="twitter:description" content="{{ descripcion }}">
-{% if og_image %}<meta name="twitter:image" content="{{ og_image }}">{% endif %}
+{% if og_image %}<meta name="twitter:image" content="{{ og_image }}">
+<meta name="twitter:image:alt" content="{{ og_image_alt|default(titulo_pagina) }}">{% endif %}
 {% if datos_estructurados %}<script type="application/ld+json">{{ datos_estructurados|tojson }}</script>{% endif %}
-<link rel="stylesheet" href="/css/estilo.css?v=20261229-2">
+<link rel="stylesheet" href="/css/estilo.css?v={{ version.css }}">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 {% if sitio.borrador %}
-<p class="borrador">Borrador: contenido provisional, no visible en buscadores.</p>
+<p class="borrador">Borrador de revisión local.</p>
 {% endif %}
 <header class="cabecera">
   <a class="nombre" href="/">{{ sitio.nombre }}</a>
@@ -36,7 +40,7 @@
     <ul>
       {% for s in secciones %}
       {% if s.visible is not sameas false %}
-      <li><a href="/{{ s.slug }}/"{% if actual == s.slug %} aria-current="page"{% endif %}>{{ s.titulo }}</a></li>
+      <li><a href="/{{ s.slug }}/"{% if actual == s.slug %} aria-current="{{ 'location' if obra else 'page' }}"{% endif %}>{{ s.titulo }}</a></li>
       {% endif %}
       {% endfor %}
       {% for p in paginas %}
@@ -52,11 +56,11 @@
   <div class="pie-contenido">
     <p>© {{ anio_actual }} {{ sitio.nombre }} · Oliva, Valencia</p>
     <div class="pie-enlaces">
-      <a href="/contacto/">Contacto</a>
+      {% for p in paginas if p.slug == 'contacto' %}<a href="/contacto/">{{ p.titulo }}</a>{% endfor %}
       {% if sitio.instagram_url %}<a href="{{ sitio.instagram_url }}" target="_blank" rel="me noopener noreferrer">Instagram</a>{% endif %}
     </div>
   </div>
 </footer>
-<script src="/js/interacciones.js" defer></script>
+{% if textos_statement or textos or (obra and obra.mostrar_texto) %}<script src="/js/interacciones.js?v={{ version.js }}" defer></script>{% endif %}
 </body>
 </html>

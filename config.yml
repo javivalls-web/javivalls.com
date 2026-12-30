@@ -3,7 +3,10 @@
 
 sitio:
   nombre: Javi Valls
-  descripcion: Javi Valls es pintor y arquitecto en Oliva, Valencia. Su trabajo se centra en la pintura, el dibujo y la construcción de objetos, con especial atención a la relación entre imagen, materia y procesos pictóricos.
+  presentacion: "Pinto y arquitecto · Oliva, Valencia"
+  profesion: "Pintor y arquitecto"
+  titulo_seo: "Javi Valls | Pintor y arquitecto en Oliva, Valencia"
+  descripcion: "Pintura y dibujo de Javi Valls, pintor y arquitecto en Oliva, Valencia. Dos series sobre la transformación de la materia y la memoria personal."
   url_base: https://javivalls.com
   idioma: es
   # Mientras sea true: aviso visible de borrador y la web pide a los buscadores
@@ -29,17 +32,26 @@ idiomas:
 secciones:
   - slug: forma-en-disputa
     titulo: La forma en disputa
+    titulo_seo: "La forma en disputa — Técnica mixta | Javi Valls"
+    descripcion: "Javi Valls trabaja sobre madera y papel. De las capas de pintura, los raspados y los borrados surgen formas que recuerdan a plantas, animales y símbolos."
   - slug: diario
     titulo: Diario de viaje
+    titulo_seo: "Diario de viaje — Pintura y dibujo | Javi Valls"
+    descripcion: "Javi Valls reúne óleos y dibujos nacidos de recuerdos y encuentros. Cada obra va acompañada de la historia que la inspiró."
   - slug: laboratorio
     titulo: Laboratorio
+    mantener_rutas: true
     visible: false
 
 paginas:
   - slug: bio
     titulo: Bio
+    titulo_seo: "Javi Valls — Biografía y trayectoria"
+    descripcion: "Javi Valls vive en Oliva, Valencia. Su trayectoria reúne la pintura, la arquitectura y la docencia en Formación Profesional de madera y mueble."
   - slug: contacto
     titulo: Contacto
+    titulo_seo: "Contacto | Javi Valls"
+    descripcion: "Correo e Instagram de Javi Valls para consultar la disponibilidad de una obra, adquirir un original o proponer una colaboración."
 
 # Obra que aparece en la página de inicio, con el formato  seccion/obra
 # Si se deja vacío, se usa la primera obra que haya.

@@ -1,18 +1,22 @@
 ---
-titulo: "Cuervo"
-anio: "2023"
-tecnica: "Óleo sobre tablero de contrachapado"
-medidas: "60,5 × 40 cm"
+titulo: Cuervo
+anio: '2023'
+disciplina: Pintura
+tecnica: Óleo sobre tablero de contrachapado
+medidas: 60,5 × 40 cm
 orden: 2
 visible: true
-alt: "Cuervo sobre un fondo blanco, con la silueta azulada de una casa de tejado a dos aguas."
+titulo_seo: Cuervo — Óleo sobre madera | Javi Valls
+descripcion_seo: Cuervo (2023), óleo de Javi Valls sobre contrachapado. El recuerdo de dos cuervos en Hamburgo, con dos detalles de la pintura.
+nombre_imagen: cuervo-oleo
+conservar_jpg: true
+alt: Un cuervo negro de perfil ante la silueta azul de una casa a dos aguas, entre hierbas ocres.
 imagenes:
-  - archivo: "01-principal.jpg"
-    alt: "Vista general de la pintura Cuervo: el ave sobre un fondo blanco con la silueta azulada de una casa."
-  - archivo: "02-detalle-01.jpg"
-    alt: "Detalle de la pintura al óleo Cuervo."
-  - archivo: "03-detalle-02.jpg"
-    alt: "Segundo detalle de la pintura al óleo Cuervo."
+- archivo: 01-principal.jpg
+- archivo: 02-detalle-01.jpg
+  alt: Detalle de Cuervo. Las pinceladas del pico y el ojo destacan sobre el tejado azul claro.
+- archivo: 03-detalle-02.jpg
+  alt: Detalle de Cuervo. Una pata negra entre pinceladas en relieve de color ocre, junto al borde azul de la casa.
 ---
 Mi fascinación por los cuervos apareció durante mi juventud, cuando, con poco más de veinte años, fui a vivir unos meses a Múnich. Allí eran aves habituales, algo a lo que no estaba acostumbrado en el lugar donde había crecido. Al principio me inspiraban bastante respeto. Su tamaño y su largo pico me imponían cierta distancia y, las primeras veces que me encontraba con ellos, procuraba pasar a su lado sin acercarme demasiado. Aquellos encuentros despertaron mi curiosidad y empecé a interesarme por ellos y a aprender sobre su comportamiento.
 
