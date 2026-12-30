@@ -1,4 +1,5 @@
 ---
+alias_imagenes: el-gorrion
 titulo: Gorrión
 anio: '2025'
 disciplina: Dibujo

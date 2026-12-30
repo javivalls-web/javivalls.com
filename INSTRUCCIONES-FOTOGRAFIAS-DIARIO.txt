@@ -1,8 +1,8 @@
 Las fotos de Cuervo y Gorrión ya están incluidas. Los cuatro archivos se
 encuentran en las carpetas de cada obra dentro de obras/diario/.
 
-el-cuervo       01-principal.jpg, 02-detalle-01.jpg y 03-detalle-02.jpg
-el-gorrion      01-principal.jpg
+cuervo       01-principal.jpg, 02-detalle-01.jpg y 03-detalle-02.jpg
+gorrion      01-principal.jpg
 
 Mantén sus nombres exactos. La lista imagenes de cada obra.md fija el orden
 y permite indicar un texto alternativo por detalle. Si cambias una foto,

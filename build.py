@@ -358,6 +358,19 @@ def cargar_obras(seccion: dict, idiomas: list) -> list:
             )
             datos["alt"] = alt_foto
             imagenes.append(datos)
+
+        # Conserva las URL JPEG antiguas de las obras renombradas.
+        if meta.get("alias_imagenes"):
+            alias = str(meta["alias_imagenes"])
+            if not SLUG_VALIDO.fullmatch(alias) or alias == carpeta.name:
+                raise ErrorContenido(f"{rel(archivo)}: alias_imagenes no válido.")
+            origen_alias = SALIDA / "img" / seccion["slug"] / carpeta.name
+            destino_alias = SALIDA / "img" / seccion["slug"] / alias
+            if destino_alias.exists():
+                raise ErrorContenido(f"Alias de imágenes duplicado: {alias}.")
+            destino_alias.mkdir(parents=True)
+            for jpeg in origen_alias.glob("*.jpg"):
+                shutil.copy2(jpeg, destino_alias / jpeg.name)
         obras.append(
             {
                 "seccion": seccion["slug"],
@@ -627,6 +640,21 @@ def _construir() -> None:
                 foto_social=obra["principal"], datos_estructurados=obra_jsonld,
                 indexable=True
             )
+
+
+    # Direcciones antiguas de obras renombradas.
+    import json
+    mapa_redirecciones = RAIZ / "redirecciones-obras.json"
+    if mapa_redirecciones.exists():
+        redirecciones = json.loads(mapa_redirecciones.read_text(encoding="utf-8"))
+        for anterior, nueva in redirecciones.items():
+            destinos = {o["url"]: o for o in todas}
+            if anterior in destinos or nueva not in destinos:
+                raise ErrorContenido(f"Redirección de obra inválida: {anterior} -> {nueva}.")
+            titulo = destinos[nueva]["titulo"]
+            gen.escribir(anterior, "redireccion-obra.html", indexable=False,
+                        titulo_pagina=f"{titulo} | {nombre}", descripcion=titulo,
+                        encabezado=titulo, destino=nueva, canonical_url=base + nueva)
 
     # Bio y contacto.
     fotos_bio = cargar_fotos_bio() if any(p["slug"] == "bio" for p in config["paginas"]) else []

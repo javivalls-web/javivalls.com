@@ -1,4 +1,5 @@
 ---
+alias_imagenes: el-cuervo
 titulo: Cuervo
 anio: '2023'
 disciplina: Pintura
