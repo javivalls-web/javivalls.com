@@ -35,3 +35,30 @@
 
   document.querySelectorAll("[data-multilingue]").forEach(iniciarPestanas);
 })();
+
+/* Orden aleatorio de las obras en las páginas de sección */
+(() => {
+  "use strict";
+  function mezclar(galeria) {
+    const obras = Array.from(galeria.children);
+    if (obras.length < 2) return;
+    const clave = "orden-galeria:" + location.pathname;
+    let anterior = "";
+    try { anterior = sessionStorage.getItem(clave) || ""; } catch (_) {}
+    for (let i = obras.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [obras[i], obras[j]] = [obras[j], obras[i]];
+    }
+    const firma = () => obras.map(obra => obra.querySelector("a").getAttribute("href")).join("|");
+    if (firma() === anterior) [obras[0], obras[1]] = [obras[1], obras[0]];
+    const orden = firma();
+    obras.forEach(obra => galeria.appendChild(obra));
+    try { sessionStorage.setItem(clave, orden); } catch (_) {}
+  }
+  function iniciar() {
+    document.querySelectorAll("[data-galeria-aleatoria]").forEach(mezclar);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar, {once: true});
+  else iniciar();
+  window.addEventListener("pageshow", evento => { if (evento.persisted) iniciar(); });
+})();
